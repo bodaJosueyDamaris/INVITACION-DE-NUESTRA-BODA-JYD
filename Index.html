@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josué & Damaris | Nuestra Boda</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+ background:#101a12;
+ color:#fff9ed;
+ font-family:Montserrat,sans-serif;
+ text-align:center;
+}
+
+.hero {
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:30px 18px;
+ background:
+ linear-gradient(rgba(8,19,12,.65),rgba(8,19,12,.88)),
+ url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85') center/cover;
+}
+
+.frame {
+ width:100%;
+ max-width:620px;
+ padding:55px 20px;
+ border:1px solid #c9ad70;
+ outline:1px solid #c9ad7060;
+ outline-offset:8px;
+ animation:aparecer 2s ease;
+}
+
+.small {
+ letter-spacing:4px;
+ font-size:11px;
+ color:#dfc895;
+}
+
+h1 {
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(65px,13vw,105px);
+ color:#e7ce96;
+ font-weight:400;
+ margin:20px 0;
+}
+
+.amp {
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+}
+
+.subtitle {
+ margin:25px 0;
+ line-height:2;
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+.gold {color:#e7ce96;}
+
+button,.btn {
+ display:inline-block;
+ background:#c9ad70;
+ color:#142016;
+ padding:16px 25px;
+ border:0;
+ text-decoration:none;
+ font-weight:600;
+ letter-spacing:2px;
+ cursor:pointer;
+ margin-top:20px;
+ transition:.3s;
+}
+
+button:hover,.btn:hover {
+ background:#f2dfb3;
+ transform:scale(1.04);
+}
+
+section {
+ padding:75px 20px;
+ max-width:850px;
+ margin:auto;
+}
+
+h2 {
+ font-family:'Great Vibes',cursive;
+ color:#e7ce96;
+ font-size:55px;
+ font-weight:400;
+ margin-bottom:20px;
+}
+
+p {
+ font-size:14px;
+ line-height:2;
+ color:#e7e1d5;
+}
+
+.line {
+ width:65px;
+ height:1px;
+ background:#c9ad70;
+ margin:25px auto;
+}
+
+.date {
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ color:#e7ce96;
+ margin:20px 0;
+}
+
+.details {
+ background:#19261c;
+ padding:35px 20px;
+ margin:20px 0;
+ border:1px solid #786744;
+}
+
+.details h3 {
+ color:#e7ce96;
+ letter-spacing:3px;
+ font-size:14px;
+ margin-bottom:18px;
+}
+
+.count {
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:30px 0;
+}
+
+.time {
+ border:1px solid #c9ad70;
+ padding:15px 12px;
+ min-width:72px;
+}
+
+.time strong {
+ display:block;
+ font-size:25px;
+ color:#e7ce96;
+}
+
+.time span {
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.photos {
+ background:#19261c;
+ padding:65px 20px;
+}
+
+footer {
+ padding:45px 15px;
+ color:#c9ad70;
+ font-family:'Great Vibes',cursive;
+ font-size:38px;
+}
+
+@keyframes aparecer {
+ from {opacity:0;transform:translateY(30px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:400px) {
+ .frame {padding:40px 12px;}
+ .small {letter-spacing:2px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<div class="hero">
+ <div class="frame">
+
+  <div class="small">
+   TENEMOS UNA INVITACIÓN ESPECIAL PARA TI
+  </div>
+
+  <h1>Josué</h1>
+
+  <div class="amp">&</div>
+
+  <h1>Damaris</h1>
+
+  <div class="line"></div>
+
+  <div class="subtitle">
+   NOS CASAMOS<br>
+   Y QUEREMOS COMPARTIR<br>
+   ESTE MOMENTO CONTIGO
+  </div>
+
+  <button onclick="document.getElementById('invitacion').scrollIntoView({behavior:'smooth'})">
+   ABRIR INVITACIÓN ♥
+  </button>
+
+ </div>
+</div>
+
+<main id="invitacion">
+
+<!-- HISTORIA -->
+
+<section>
+ <div class="small gold">
+  UN NUEVO CAPÍTULO COMIENZA
+ </div>
+
+ <h2>Nuestra historia</h2>
+
+ <div class="line"></div>
+
+ <p>
+ Hay momentos que se convierten en recuerdos eternos,
+ y personas que hacen que la vida sea extraordinaria.
+ Hoy queremos celebrar nuestro amor y comenzar
+ una nueva aventura juntos.
+ </p>
+
+ <p style="margin-top:20px">
+ Nos haría muy felices contar con tu presencia.
+ </p>
+</section>
+
+<!-- FECHA Y CONTADOR -->
+
+<section>
+
+ <h2>El gran día</h2>
+
+ <div class="date">16 · 01 · 2027</div>
+
+ <p>SÁBADO · ENERO 2027</p>
+
+ <div class="count" id="contador">
+
+  <div class="time">
+   <strong id="dias">--</strong>
+   <span>DÍAS</span>
+  </div>
+
+  <div class="time">
+   <strong id="horas">--</strong>
+   <span>HORAS</span>
+  </div>
+
+  <div class="time">
+   <strong id="minutos">--</strong>
+   <span>MINUTOS</span>
+  </div>
+
+  <div class="time">
+   <strong id="segundos">--</strong>
+   <span>SEGUNDOS</span>
+  </div>
+
+ </div>
+
+ <p class="gold">
+ ¡El comienzo de nuestro para siempre!
+ </p>
+
+</section>
+
+<!-- CEREMONIA -->
+
+<section>
+
+ <h2>Detalles del evento</h2>
+
+ <div class="details">
+
+  <h3>♥ CEREMONIA ♥</h3>
+
+  <p>FECHA: 16 DE ENERO DE 2027</p>
+
+  <p>HORA: [COLOCAR HORA]</p>
+
+  <p>LUGAR: [NOMBRE DEL LUGAR]</p>
+
+  <p>DIRECCIÓN: [COLOCAR DIRECCIÓN]</p>
+
+ </div>
+
+ <div class="details">
+
+  <h3>♥ RECEPCIÓN ♥</h3>
+
+  <p>HORA: [COLOCAR HORA]</p>
+
+  <p>LUGAR: [LUGAR DE RECEPCIÓN]</p>
+
+  <p>DIRECCIÓN: [COLOCAR DIRECCIÓN]</p>
+
+ </div>
+
+</section>
+
+<!-- MENSAJE -->
+
+<section>
+
+ <h2>Tu presencia es nuestro regalo</h2>
+
+ <div class="line"></div>
+
+ <p>
+ El mejor regalo será compartir nuestra felicidad contigo.
+ Gracias por formar parte de nuestra historia
+ y acompañarnos en uno de los días más importantes
+ de nuestras vidas.
+ </p>
+
+</section>
+
+<!-- FOTOGRAFÍAS -->
+
+<div class="photos">
+
+ <h2>Comparte tus recuerdos</h2>
+
+ <p>
+ Queremos guardar cada sonrisa, cada abrazo
+ y cada momento especial de nuestra boda.
+ </p>
+
+ <a class="btn"
+ href="https://jdboda2027.github.io/FOTOS-DE-LOS-INVITADOS-JD27/?mesa=1"
+ target="_blank">
+ 📸 SUBIR MIS FOTOGRAFÍAS
+ </a>
+
+ <p style="margin-top:20px;font-size:11px">
+ ¡Ayúdanos a crear nuestro álbum de recuerdos!
+ </p>
+
+</div>
+
+<!-- DESPEDIDA -->
+
+<section>
+
+ <h2>Con amor</h2>
+
+ <p>
+ Gracias por acompañarnos en este día tan especial.
+ </p>
+
+ <div class="line"></div>
+
+ <h1 style="font-size:65px">
+ Josué & Damaris
+ </h1>
+
+</section>
+
+</main>
+
+<footer>
+ Para siempre comienza aquí ♥
+</footer>
+
+<!-- CUENTA REGRESIVA -->
+
+<script>
+
+const fechaBoda = new Date("2027-01-16T16:00:00-06:00").getTime();
+
+function actualizarContador() {
+
+ const ahora = Date.now();
+ const diferencia = fechaBoda - ahora;
+
+ if(diferencia <= 0) {
+
+  document.getElementById("contador").innerHTML =
+  "<p class='gold'>¡HOY ES NUESTRO GRAN DÍA! ♥</p>";
+
+  clearInterval(reloj);
+  return;
+ }
+
+ document.getElementById("dias").textContent =
+ Math.floor(diferencia / 86400000);
+
+ document.getElementById("horas").textContent =
+ Math.floor((diferencia % 86400000) / 3600000);
+
+ document.getElementById("minutos").textContent =
+ Math.floor((diferencia % 3600000) / 60000);
+
+ document.getElementById("segundos").textContent =
+ Math.floor((diferencia % 60000) / 1000);
+
+}
+
+actualizarContador();
+
+const reloj = setInterval(actualizarContador,1000);
+
+</script>
+
+</body>
+</html>
