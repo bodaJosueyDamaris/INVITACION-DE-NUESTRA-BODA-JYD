@@ -4,187 +4,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Josué & Damaris | Nuestra Boda</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Josué & Damaris | Nuestra boda</title>
 
 <style>
-* {
- margin:0;
- padding:0;
- box-sizing:border-box;
+:root {
+  --verde: #183d32;
+  --verde2: #285747;
+  --dorado: #c9a45c;
+  --crema: #f8f3e8;
 }
-
-html {scroll-behavior:smooth;}
-
+* { box-sizing: border-box; }
 body {
- background:#101a12;
- color:#fff9ed;
- font-family:Montserrat,sans-serif;
- text-align:center;
+  margin: 0;
+  font-family: Georgia, serif;
+  background: var(--crema);
+  color: #34443b;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+
+/* PORTADA */
+#coverScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle, #315d49, #102b23);
+  perspective: 1400px;
+}
+.cover {
+  width: min(430px, 94vw);
+  height: 570px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.2,.75,.2,1);
+}
+.cover.open { transform: rotateY(-180deg); }
+.cover-front, .cover-back {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--dorado);
+  border-radius: 8px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 25px;
+  box-shadow: 0 20px 60px #0007;
+}
+.cover-front {
+  color: var(--crema);
+  background: linear-gradient(145deg, #285747, #102b23);
+}
+.cover-front::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c9a45c88;
+  pointer-events: none;
+}
+.cover-back {
+  transform: rotateY(180deg);
+  background: var(--crema);
+  color: var(--verde);
+}
+.ornament {
+  color: var(--dorado);
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+.small-title {
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: var(--dorado);
+}
+.names {
+  font-size: clamp(42px, 10vw, 58px);
+  font-weight: normal;
+  margin: 20px 0;
+  line-height: 1.1;
+}
+.and {
+  color: var(--dorado);
+  font-style: italic;
+}
+.cover-date {
+  letter-spacing: 3px;
+  font-size: 14px;
+  margin-top: 18px;
+}
+.open-button {
+  margin-top: 45px;
+  padding: 15px 28px;
+  border: 1px solid var(--dorado);
+  background: var(--dorado);
+  color: var(--verde);
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 3px;
 }
 
-.hero {
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:30px 18px;
- background:
- linear-gradient(rgba(8,19,12,.65),rgba(8,19,12,.88)),
- url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85') center/cover;
+/* INVITACIÓN */
+#invitation {
+  min-height: 100vh;
+  padding: 25px 15px 55px;
+  background: radial-gradient(ellipse at top, #fffdf7, #f2eadb);
+}
+.invite-card {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 35px 22px;
+  border: 1px solid var(--dorado);
+  outline: 1px solid #c9a45c55;
+  outline-offset: 7px;
+  background: #fffdf8;
+}
+.invite-top {
+  color: var(--dorado);
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+.invite-names {
+  font-size: clamp(40px, 9vw, 65px);
+  font-weight: normal;
+  color: var(--verde);
+  line-height: 1.1;
+  margin: 18px 0;
+}
+.invite-names span {
+  display: block;
+  font-size: 30px;
+  color: var(--dorado);
+  font-style: italic;
+  margin: 5px;
+}
+.invite-text {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 490px;
+  margin: 20px auto;
+}
+.gold-line {
+  width: 90px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 25px auto;
+}
+.guest-box {
+  background: var(--verde);
+  color: white;
+  padding: 24px 15px;
+  margin: 25px auto;
+  max-width: 460px;
+  border: 1px solid var(--dorado);
+}
+.guest-label {
+  color: var(--dorado);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+#guestName {
+  font-size: 27px;
+  margin: 12px 0;
+}
+.guest-details {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.table-number {
+  font-size: 36px;
+  color: #e6c77e;
+  font-weight: bold;
+  margin-top: 12px;
+}
+.date-big {
+  color: var(--verde);
+  font-size: 25px;
+  margin: 15px 0;
+}
+.confirm-box {
+  max-width: 460px;
+  margin: 30px auto 0;
+  padding: 20px;
+  background: #f8f3e8;
+  border: 1px solid #e2d4b7;
+}
+.confirm-box h3 {
+  color: var(--verde);
+  font-size: 22px;
+  font-weight: normal;
+}
+.confirm-box select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c9b991;
+  background: white;
+}
+.main-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: 0;
+  color: white;
+  background: var(--verde);
+}
+#confirmMessage {
+  margin-top: 15px;
+  line-height: 1.5;
+  color: var(--verde);
+}
+.footer {
+  margin-top: 35px;
+  color: var(--verde);
+  font-style: italic;
+  font-size: 19px;
 }
 
-.frame {
- width:100%;
- max-width:620px;
- padding:55px 20px;
- border:1px solid #c9ad70;
- outline:1px solid #c9ad7060;
- outline-offset:8px;
- animation:aparecer 2s ease;
+/* ADMINISTRACIÓN */
+#adminScreen {
+  min-height: 100vh;
+  padding: 25px 15px;
+  background: #f5f0e5;
 }
-
-.small {
- letter-spacing:4px;
- font-size:11px;
- color:#dfc895;
+.admin-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--dorado);
 }
-
-h1 {
- font-family:'Great Vibes',cursive;
- font-size:clamp(65px,13vw,105px);
- color:#e7ce96;
- font-weight:400;
- margin:20px 0;
+.admin-card h1 {
+  color: var(--verde);
+  font-weight: normal;
+  text-align: center;
 }
-
-.amp {
- font-family:'Playfair Display',serif;
- font-size:28px;
+.admin-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 15px;
+  border: 1px solid #c9b991;
 }
-
-.subtitle {
- margin:25px 0;
- line-height:2;
- font-size:12px;
- letter-spacing:3px;
+.admin-card button {
+  padding: 12px 16px;
+  border: 0;
+  background: var(--verde);
+  color: white;
 }
-
-.gold {color:#e7ce96;}
-
-button,.btn {
- display:inline-block;
- background:#c9ad70;
- color:#142016;
- padding:16px 25px;
- border:0;
- text-decoration:none;
- font-weight:600;
- letter-spacing:2px;
- cursor:pointer;
- margin-top:20px;
- transition:.3s;
+.admin-card .danger { background: #9c3939; }
+.admin-card .secondary { background: #a17e3c; }
+.admin-section {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #e5d9c2;
 }
-
-button:hover,.btn:hover {
- background:#f2dfb3;
- transform:scale(1.04);
+.guest-row {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee5d5;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
-
-section {
- padding:75px 20px;
- max-width:850px;
- margin:auto;
-}
-
-h2 {
- font-family:'Great Vibes',cursive;
- color:#e7ce96;
- font-size:55px;
- font-weight:400;
- margin-bottom:20px;
-}
-
-p {
- font-size:14px;
- line-height:2;
- color:#e7e1d5;
-}
-
-.line {
- width:65px;
- height:1px;
- background:#c9ad70;
- margin:25px auto;
-}
-
-.date {
- font-family:'Playfair Display',serif;
- font-size:30px;
- color:#e7ce96;
- margin:20px 0;
-}
-
-.details {
- background:#19261c;
- padding:35px 20px;
- margin:20px 0;
- border:1px solid #786744;
-}
-
-.details h3 {
- color:#e7ce96;
- letter-spacing:3px;
- font-size:14px;
- margin-bottom:18px;
-}
-
-.count {
- display:flex;
- justify-content:center;
- gap:10px;
- flex-wrap:wrap;
- margin:30px 0;
-}
-
-.time {
- border:1px solid #c9ad70;
- padding:15px 12px;
- min-width:72px;
-}
-
-.time strong {
- display:block;
- font-size:25px;
- color:#e7ce96;
-}
-
-.time span {
- font-size:9px;
- letter-spacing:1px;
-}
-
-.photos {
- background:#19261c;
- padding:65px 20px;
-}
-
-footer {
- padding:45px 15px;
- color:#c9ad70;
- font-family:'Great Vibes',cursive;
- font-size:38px;
-}
-
-@keyframes aparecer {
- from {opacity:0;transform:translateY(30px);}
- to {opacity:1;transform:translateY(0);}
-}
-
-@media(max-width:400px) {
- .frame {padding:40px 12px;}
- .small {letter-spacing:2px;}
+.guest-row button { margin: 5px 5px 0 0; }
+.note {
+  font-size: 13px;
+  color: #776d5e;
+  line-height: 1.5;
 }
 </style>
 </head>
@@ -192,236 +281,523 @@ footer {
 <body>
 
 <!-- PORTADA -->
+<section id="coverScreen">
+  <div class="cover" id="cover">
+    <div class="cover-front">
+      <div class="ornament">✦</div>
+      <div class="small-title">NOS CASAMOS</div>
+      <h1 class="names">Josué <span class="and">&</span> Damaris</h1>
+      <div class="gold-line"></div>
+      <div class="cover-date">16 · ENERO · 2027</div>
+      <button class="open-button" onclick="openInvitation()">
+        ABRIR INVITACIÓN
+      </button>
+    </div>
 
-<div class="hero">
- <div class="frame">
-
-  <div class="small">
-   TENEMOS UNA INVITACIÓN ESPECIAL PARA TI
+    <div class="cover-back">
+      <div class="ornament">❦</div>
+      <h2 style="font-weight:normal">Un día especial</h2>
+      <p>Nos llena de alegría compartir este momento contigo.</p>
+      <div class="gold-line"></div>
+      <p>Josué & Damaris</p>
+    </div>
   </div>
-
-  <h1>Josué</h1>
-
-  <div class="amp">&</div>
-
-  <h1>Damaris</h1>
-
-  <div class="line"></div>
-
-  <div class="subtitle">
-   NOS CASAMOS<br>
-   Y QUEREMOS COMPARTIR<br>
-   ESTE MOMENTO CONTIGO
-  </div>
-
-  <button onclick="document.getElementById('invitacion').scrollIntoView({behavior:'smooth'})">
-   ABRIR INVITACIÓN ♥
-  </button>
-
- </div>
-</div>
-
-<main id="invitacion">
-
-<!-- HISTORIA -->
-
-<section>
- <div class="small gold">
-  UN NUEVO CAPÍTULO COMIENZA
- </div>
-
- <h2>Nuestra historia</h2>
-
- <div class="line"></div>
-
- <p>
- Hay momentos que se convierten en recuerdos eternos,
- y personas que hacen que la vida sea extraordinaria.
- Hoy queremos celebrar nuestro amor y comenzar
- una nueva aventura juntos.
- </p>
-
- <p style="margin-top:20px">
- Nos haría muy felices contar con tu presencia.
- </p>
 </section>
 
-<!-- FECHA Y CONTADOR -->
+<!-- INVITACIÓN -->
+<main id="invitation" class="hidden">
+  <div class="invite-card">
+    <div class="invite-top">CON LA BENDICIÓN DE DIOS</div>
 
-<section>
+    <h1 class="invite-names">
+      Josué
+      <span>&</span>
+      Damaris
+    </h1>
 
- <h2>El gran día</h2>
+    <div class="gold-line"></div>
 
- <div class="date">16 · 01 · 2027</div>
+    <p class="invite-text">
+      Tenemos el honor y la alegría de invitarte a celebrar
+      uno de los días más importantes de nuestras vidas.
+      Nos encantaría contar con tu presencia.
+    </p>
 
- <p>SÁBADO · ENERO 2027</p>
+    <div class="guest-box">
+      <div class="guest-label">INVITACIÓN ESPECIAL PARA</div>
+      <div id="guestName">Cargando invitado...</div>
 
- <div class="count" id="contador">
+      <div class="guest-details">
+        Cupo autorizado:
+        <strong id="guestCupo">0 acompañantes</strong>
+      </div>
 
-  <div class="time">
-   <strong id="dias">--</strong>
-   <span>DÍAS</span>
+      <div class="table-number" id="guestTable">MESA --</div>
+    </div>
+
+    <div class="date-big">16 de enero de 2027</div>
+
+    <p class="invite-text">
+      Será un día lleno de amor, alegría y nuevos comienzos.
+      ¡Esperamos celebrar contigo!
+    </p>
+
+    <div class="gold-line"></div>
+
+    <section class="confirm-box" id="confirmationArea">
+      <h3>Confirma tu asistencia</h3>
+      <p>Indica cuántos acompañantes asistirán contigo.</p>
+
+      <label for="companions">Acompañantes adicionales:</label>
+      <select id="companions"></select>
+
+      <button class="main-button" id="confirmButton"
+        onclick="confirmAttendance()">
+        CONFIRMAR ASISTENCIA
+      </button>
+
+      <div id="confirmMessage"></div>
+    </section>
+
+    <div class="footer">Con cariño, Josué & Damaris</div>
   </div>
-
-  <div class="time">
-   <strong id="horas">--</strong>
-   <span>HORAS</span>
-  </div>
-
-  <div class="time">
-   <strong id="minutos">--</strong>
-   <span>MINUTOS</span>
-  </div>
-
-  <div class="time">
-   <strong id="segundos">--</strong>
-   <span>SEGUNDOS</span>
-  </div>
-
- </div>
-
- <p class="gold">
- ¡El comienzo de nuestro para siempre!
- </p>
-
-</section>
-
-<!-- CEREMONIA -->
-
-<section>
-
- <h2>Detalles del evento</h2>
-
- <div class="details">
-
-  <h3>♥ CEREMONIA ♥</h3>
-
-  <p>FECHA: 16 DE ENERO DE 2027</p>
-
-  <p>HORA: [COLOCAR HORA]</p>
-
-  <p>LUGAR: [NOMBRE DEL LUGAR]</p>
-
-  <p>DIRECCIÓN: [COLOCAR DIRECCIÓN]</p>
-
- </div>
-
- <div class="details">
-
-  <h3>♥ RECEPCIÓN ♥</h3>
-
-  <p>HORA: [COLOCAR HORA]</p>
-
-  <p>LUGAR: [LUGAR DE RECEPCIÓN]</p>
-
-  <p>DIRECCIÓN: [COLOCAR DIRECCIÓN]</p>
-
- </div>
-
-</section>
-
-<!-- MENSAJE -->
-
-<section>
-
- <h2>Tu presencia es nuestro regalo</h2>
-
- <div class="line"></div>
-
- <p>
- El mejor regalo será compartir nuestra felicidad contigo.
- Gracias por formar parte de nuestra historia
- y acompañarnos en uno de los días más importantes
- de nuestras vidas.
- </p>
-
-</section>
-
-<!-- FOTOGRAFÍAS -->
-
-<div class="photos">
-
- <h2>Comparte tus recuerdos</h2>
-
- <p>
- Queremos guardar cada sonrisa, cada abrazo
- y cada momento especial de nuestra boda.
- </p>
-
- <a class="btn"
- href="https://jdboda2027.github.io/FOTOS-DE-LOS-INVITADOS-JD27/?mesa=1"
- target="_blank">
- 📸 SUBIR MIS FOTOGRAFÍAS
- </a>
-
- <p style="margin-top:20px;font-size:11px">
- ¡Ayúdanos a crear nuestro álbum de recuerdos!
- </p>
-
-</div>
-
-<!-- DESPEDIDA -->
-
-<section>
-
- <h2>Con amor</h2>
-
- <p>
- Gracias por acompañarnos en este día tan especial.
- </p>
-
- <div class="line"></div>
-
- <h1 style="font-size:65px">
- Josué & Damaris
- </h1>
-
-</section>
-
 </main>
 
-<footer>
- Para siempre comienza aquí ♥
-</footer>
+<!-- PANEL ADMINISTRATIVO -->
+<section id="adminScreen" class="hidden">
+  <div class="admin-card">
+    <h1>Administración de invitados</h1>
 
-<!-- CUENTA REGRESIVA -->
+    <div id="loginArea">
+      <p>Ingresa con tu cuenta de administrador.</p>
+
+      <label>Correo electrónico</label>
+      <input type="email" id="adminEmail" placeholder="Tu correo">
+
+      <label>Contraseña</label>
+      <input type="password" id="adminPassword" placeholder="Tu contraseña">
+
+      <button onclick="loginAdmin()">INICIAR SESIÓN</button>
+      <p id="loginMessage" class="note"></p>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="admin-section">
+        <h2>Agregar invitado</h2>
+
+        <label>Nombre del invitado principal</label>
+        <input id="newName" placeholder="Ej. María López">
+
+        <label>Número de mesa</label>
+        <input id="newTable" type="number" min="1" placeholder="Ej. 7">
+
+        <label>Acompañantes adicionales autorizados</label>
+        <input id="newCompanions" type="number"
+          min="0" max="20" value="0">
+
+        <button onclick="addGuest()">AGREGAR INVITADO</button>
+        <p id="addMessage" class="note"></p>
+      </div>
+
+      <div class="admin-section">
+        <h2>Lista de invitados</h2>
+        <p id="guestCount"></p>
+        <div id="guestList">Cargando invitados...</div>
+      </div>
+
+      <div class="admin-section">
+        <button class="secondary" onclick="logoutAdmin()">
+          CERRAR SESIÓN
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+/*
+  REEMPLAZA ESTOS DATOS CON LOS DE TU PROYECTO FIREBASE.
+*/
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROJECT_ID",
+  storageBucket: "TU_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "TU_MESSAGING_SENDER_ID",
+  appId: "TU_APP_ID"
+};
 
-const fechaBoda = new Date("2027-01-16T16:00:00-06:00").getTime();
+/* CORREO DEL ADMINISTRADOR */
+const ADMIN_EMAIL = "TU_CORREO@gmail.com";
 
-function actualizarContador() {
+let db = null;
+let auth = null;
+let currentGuest = null;
+let currentGuestId = null;
+let adminReady = false;
 
- const ahora = Date.now();
- const diferencia = fechaBoda - ahora;
+const params = new URLSearchParams(window.location.search);
+const isAdminPage = params.get("admin") === "1";
+const guestId = params.get("id");
 
- if(diferencia <= 0) {
+function initializeFirebase() {
+  if (firebaseConfig.apiKey === "TU_API_KEY") return false;
 
-  document.getElementById("contador").innerHTML =
-  "<p class='gold'>¡HOY ES NUESTRO GRAN DÍA! ♥</p>";
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
 
-  clearInterval(reloj);
-  return;
- }
-
- document.getElementById("dias").textContent =
- Math.floor(diferencia / 86400000);
-
- document.getElementById("horas").textContent =
- Math.floor((diferencia % 86400000) / 3600000);
-
- document.getElementById("minutos").textContent =
- Math.floor((diferencia % 3600000) / 60000);
-
- document.getElementById("segundos").textContent =
- Math.floor((diferencia % 60000) / 1000);
-
+  auth = firebase.auth();
+  db = firebase.firestore();
+  return true;
 }
 
-actualizarContador();
+function show(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
 
-const reloj = setInterval(actualizarContador,1000);
+function hide(id) {
+  document.getElementById(id).classList.add("hidden");
+}
 
+/* ABRIR INVITACIÓN */
+function openInvitation() {
+  document.getElementById("cover").classList.add("open");
+
+  setTimeout(() => {
+    hide("coverScreen");
+    show("invitation");
+  }, 1500);
+}
+
+/* CARGAR INVITADO */
+async function loadGuest() {
+  if (!initializeFirebase()) {
+    document.getElementById("guestName").textContent =
+      "Configura Firebase para mostrar tu invitación";
+    return;
+  }
+
+  if (!guestId) {
+    document.getElementById("guestName").textContent =
+      "Invitación sin identificar";
+    hide("confirmationArea");
+    return;
+  }
+
+  try {
+    const doc = await db.collection("guests").doc(guestId).get();
+
+    if (!doc.exists) {
+      document.getElementById("guestName").textContent =
+        "Invitación no encontrada";
+      hide("confirmationArea");
+      return;
+    }
+
+    currentGuest = doc.data();
+    currentGuestId = doc.id;
+
+    document.getElementById("guestName").textContent =
+      currentGuest.name || "Invitado";
+
+    document.getElementById("guestCupo").textContent =
+      `${currentGuest.maxCompanions || 0} acompañantes`;
+
+    document.getElementById("guestTable").textContent =
+      `MESA ${currentGuest.table || "--"}`;
+
+    const select = document.getElementById("companions");
+    select.innerHTML = "";
+
+    const max = Number(currentGuest.maxCompanions || 0);
+
+    for (let i = 0; i <= max; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent =
+        i === 0 ? "Solo yo" :
+        `${i} acompañante${i === 1 ? "" : "s"}`;
+      select.appendChild(option);
+    }
+
+    if (currentGuest.confirmed === true) {
+      select.value = currentGuest.confirmedCompanions || 0;
+      select.disabled = true;
+
+      document.getElementById("confirmButton").disabled = true;
+      document.getElementById("confirmButton").textContent =
+        "ASISTENCIA CONFIRMADA";
+
+      document.getElementById("confirmMessage").textContent =
+        "¡Gracias! Tu asistencia ya está confirmada.";
+    }
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("guestName").textContent =
+      "No se pudo cargar la invitación.";
+  }
+}
+
+/* CONFIRMAR ASISTENCIA */
+async function confirmAttendance() {
+  if (!db || !currentGuest || !currentGuestId) return;
+
+  const button = document.getElementById("confirmButton");
+  const message = document.getElementById("confirmMessage");
+
+  const companions = Number(
+    document.getElementById("companions").value
+  );
+
+  const max = Number(currentGuest.maxCompanions || 0);
+
+  if (companions < 0 || companions > max) {
+    message.textContent =
+      "La cantidad supera los acompañantes autorizados.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "ENVIANDO...";
+
+  try {
+    await db.collection("guests").doc(currentGuestId).update({
+      confirmed: true,
+      confirmedCompanions: companions,
+      confirmedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    message.textContent =
+      "¡Gracias por confirmar! Te esperamos en nuestra boda.";
+
+    button.textContent = "ASISTENCIA CONFIRMADA";
+    document.getElementById("companions").disabled = true;
+    currentGuest.confirmed = true;
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      "No se pudo confirmar. Intenta nuevamente.";
+
+    button.disabled = false;
+    button.textContent = "CONFIRMAR ASISTENCIA";
+  }
+}
+
+/* INICIAR SESIÓN ADMIN */
+async function loginAdmin() {
+  const message = document.getElementById("loginMessage");
+
+  if (!initializeFirebase()) {
+    message.textContent = "Primero debes configurar Firebase.";
+    return;
+  }
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    if (result.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      await auth.signOut();
+      message.textContent = "Este correo no está autorizado.";
+      return;
+    }
+
+    show("adminPanel");
+    hide("loginArea");
+    adminReady = true;
+    await loadAdminGuests();
+
+  } catch (error) {
+    message.textContent =
+      "No se pudo iniciar sesión. Revisa tus datos.";
+  }
+}
+
+/* CERRAR SESIÓN */
+async function logoutAdmin() {
+  if (auth) await auth.signOut();
+
+  adminReady = false;
+  hide("adminPanel");
+  show("loginArea");
+}
+
+/* GENERAR ENLACE PERSONAL */
+function getInviteLink(id) {
+  return `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(id)}`;
+}
+
+/* AGREGAR INVITADO */
+async function addGuest() {
+  if (!adminReady || !db) return;
+
+  const name = document.getElementById("newName").value.trim();
+  const table = Number(document.getElementById("newTable").value);
+  const maxCompanions = Number(
+    document.getElementById("newCompanions").value
+  );
+
+  const message = document.getElementById("addMessage");
+
+  if (!name ||
+      !Number.isInteger(table) || table < 1 ||
+      !Number.isInteger(maxCompanions) ||
+      maxCompanions < 0 || maxCompanions > 20) {
+    message.textContent =
+      "Revisa el nombre, la mesa y los acompañantes.";
+    return;
+  }
+
+  try {
+    const ref = await db.collection("guests").add({
+      name,
+      table,
+      maxCompanions,
+      confirmed: false,
+      confirmedCompanions: null,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    const link = getInviteLink(ref.id);
+
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch (e) {}
+
+    message.textContent =
+      "Invitado agregado. Enlace: " + link;
+
+    document.getElementById("newName").value = "";
+    document.getElementById("newTable").value = "";
+    document.getElementById("newCompanions").value = "0";
+
+    await loadAdminGuests();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      "No se pudo agregar el invitado.";
+  }
+}
+
+/* MOSTRAR LISTA DE INVITADOS */
+async function loadAdminGuests() {
+  if (!adminReady || !db) return;
+
+  const list = document.getElementById("guestList");
+  list.textContent = "Cargando...";
+
+  try {
+    const snapshot = await db.collection("guests")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    list.innerHTML = "";
+
+    let confirmed = 0;
+
+    document.getElementById("guestCount").textContent =
+      `Total de invitados: ${snapshot.size}`;
+
+    snapshot.forEach(doc => {
+      const guest = doc.data();
+
+      if (guest.confirmed) confirmed++;
+
+      const row = document.createElement("div");
+      row.className = "guest-row";
+
+      const title = document.createElement("strong");
+      title.textContent = guest.name || "Sin nombre";
+
+      const details = document.createElement("div");
+      details.textContent =
+        `Mesa ${guest.table} · ${guest.maxCompanions} acompañantes autorizados`;
+
+      const status = document.createElement("div");
+      status.textContent = guest.confirmed
+        ? `CONFIRMADO · ${1 + Number(guest.confirmedCompanions || 0)} personas`
+        : "PENDIENTE";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = "secondary";
+      copyButton.textContent = "COPIAR ENLACE";
+      copyButton.onclick = () => copyInvite(doc.id);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "danger";
+      deleteButton.textContent = "ELIMINAR";
+      deleteButton.onclick = () => deleteGuest(doc.id, guest.name);
+
+      row.append(title, details, status, copyButton, deleteButton);
+      list.appendChild(row);
+    });
+
+    const summary = document.createElement("p");
+    summary.className = "note";
+    summary.textContent =
+      `Confirmados: ${confirmed} · Pendientes: ${snapshot.size - confirmed}`;
+
+    list.prepend(summary);
+
+    if (snapshot.empty) {
+      list.textContent = "Todavía no hay invitados registrados.";
+    }
+
+  } catch (error) {
+    console.error(error);
+    list.textContent =
+      "No se pudo cargar la lista de invitados.";
+  }
+}
+
+/* COPIAR ENLACE */
+async function copyInvite(id) {
+  const link = getInviteLink(id);
+
+  try {
+    await navigator.clipboard.writeText(link);
+    alert("Enlace copiado. Ya puedes enviarlo por WhatsApp.");
+  } catch (error) {
+    prompt("Copia este enlace:", link);
+  }
+}
+
+/* ELIMINAR INVITADO */
+async function deleteGuest(id, name) {
+  if (!adminReady || !db) return;
+
+  if (!confirm(`¿Eliminar la invitación de ${name}?`)) return;
+
+  try {
+    await db.collection("guests").doc(id).delete();
+    await loadAdminGuests();
+  } catch (error) {
+    alert("No se pudo eliminar el invitado.");
+  }
+}
+
+/* INICIO */
+if (isAdminPage) {
+  hide("coverScreen");
+  hide("invitation");
+  show("adminScreen");
+} else {
+  show("coverScreen");
+  hide("adminScreen");
+  hide("invitation");
+  loadGuest();
+}
 </script>
 
 </body>
