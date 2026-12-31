@@ -4,16 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183d32">
 <title>Josué & Damaris | Nuestra boda</title>
 
 <style>
 :root {
   --verde:#183d32;
   --verde2:#285747;
+  --olivo:#68764b;
   --dorado:#c9a45c;
   --crema:#f8f3e8;
+  --blanco:#fffdf8;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:Georgia,serif;
@@ -31,7 +35,7 @@ button{cursor:pointer}
   display:grid;
   place-items:center;
   padding:20px;
-  background:radial-gradient(circle,#315d49,#102b23);
+  background:radial-gradient(circle,#496b50,#102b23);
   perspective:1400px;
 }
 .cover{
@@ -58,9 +62,9 @@ button{cursor:pointer}
 }
 .cover-front{
   color:var(--crema);
-  background:linear-gradient(145deg,#285747,#102b23);
+  background:linear-gradient(145deg,#315c47,#102b23);
 }
-.cover-front::before{
+.cover-front:before{
   content:"";
   position:absolute;
   inset:12px;
@@ -74,7 +78,7 @@ button{cursor:pointer}
 }
 .ornament{
   color:var(--dorado);
-  font-size:38px;
+  font-size:42px;
   margin-bottom:20px;
 }
 .small-title{
@@ -110,18 +114,19 @@ button{cursor:pointer}
 
 #invitation{
   min-height:100vh;
-  padding:25px 15px 55px;
-  background:radial-gradient(ellipse at top,#fffdf7,#f2eadb);
+  padding:30px 15px 55px;
+  background:radial-gradient(ellipse at top,#fffdf7,#f0e8d9);
 }
 .invite-card{
-  max-width:650px;
+  max-width:680px;
   margin:0 auto;
   text-align:center;
-  padding:35px 22px;
+  padding:38px 22px;
   border:1px solid var(--dorado);
   outline:1px solid #c9a45c55;
   outline-offset:7px;
-  background:#fffdf8;
+  background:var(--blanco);
+  box-shadow:0 15px 45px #493b2110;
 }
 .invite-top{
   color:var(--dorado);
@@ -133,7 +138,7 @@ button{cursor:pointer}
   font-weight:normal;
   color:var(--verde);
   line-height:1.1;
-  margin:18px 0;
+  margin:20px 0;
 }
 .invite-names span{
   display:block;
@@ -142,24 +147,24 @@ button{cursor:pointer}
   font-style:italic;
   margin:5px;
 }
-.invite-text{
-  font-size:17px;
-  line-height:1.8;
-  max-width:490px;
-  margin:20px auto;
-}
 .gold-line{
   width:90px;
   height:1px;
   background:var(--dorado);
-  margin:25px auto;
+  margin:27px auto;
+}
+.invite-text{
+  font-size:17px;
+  line-height:1.9;
+  max-width:510px;
+  margin:20px auto;
 }
 .guest-box{
-  background:var(--verde);
+  background:linear-gradient(145deg,#285747,#142f26);
   color:white;
-  padding:24px 15px;
-  margin:25px auto;
-  max-width:460px;
+  padding:26px 15px;
+  margin:28px auto;
+  max-width:470px;
   border:1px solid var(--dorado);
 }
 .guest-label{
@@ -169,7 +174,7 @@ button{cursor:pointer}
 }
 #guestName{
   font-size:27px;
-  margin:12px 0;
+  margin:14px 0;
 }
 .guest-details{
   font-size:16px;
@@ -183,34 +188,86 @@ button{cursor:pointer}
 }
 .date-big{
   color:var(--verde);
-  font-size:25px;
-  margin:15px 0;
+  font-size:26px;
+  margin:18px 0;
 }
+.section-title{
+  color:var(--verde);
+  font-size:27px;
+  font-weight:normal;
+  margin:20px 0;
+}
+.verse{
+  max-width:500px;
+  margin:22px auto;
+  padding:22px 18px;
+  border-top:1px solid var(--dorado);
+  border-bottom:1px solid var(--dorado);
+  color:var(--verde);
+  font-size:19px;
+  font-style:italic;
+  line-height:1.8;
+}
+.verse small{
+  display:block;
+  color:#9b7b42;
+  font-size:13px;
+  font-style:normal;
+  margin-top:10px;
+  letter-spacing:2px;
+}
+.quote{
+  color:#65734b;
+  font-size:18px;
+  line-height:1.8;
+  font-style:italic;
+  max-width:490px;
+  margin:25px auto;
+}
+.location-box{
+  margin:30px auto;
+  padding:24px 15px;
+  background:#f5f0e5;
+  border:1px solid #e3d2ad;
+  max-width:500px;
+}
+.location-box p{
+  line-height:1.7;
+}
+.main-button,.location-button,.whatsapp-button{
+  display:block;
+  width:100%;
+  max-width:430px;
+  margin:15px auto 0;
+  padding:15px;
+  border:0;
+  text-decoration:none;
+  text-align:center;
+  color:white;
+  background:var(--verde);
+  letter-spacing:1px;
+}
+.location-button{background:#65734b}
+.whatsapp-button{background:#168b50}
 .confirm-box{
-  max-width:460px;
+  max-width:470px;
   margin:30px auto 0;
-  padding:20px;
+  padding:22px;
   background:#f8f3e8;
   border:1px solid #e2d4b7;
 }
 .confirm-box h3{
   color:var(--verde);
-  font-size:22px;
+  font-size:23px;
   font-weight:normal;
 }
+.confirm-box p{line-height:1.6}
 .confirm-box select{
   width:100%;
   padding:13px;
   border:1px solid #c9b991;
   background:white;
-}
-.main-button{
-  width:100%;
-  margin-top:15px;
-  padding:15px;
-  border:0;
-  color:white;
-  background:var(--verde);
+  margin-top:10px;
 }
 button:disabled{
   opacity:.6;
@@ -218,16 +275,43 @@ button:disabled{
 }
 #confirmMessage{
   margin-top:15px;
-  line-height:1.5;
+  line-height:1.6;
   color:var(--verde);
 }
 .footer{
   margin-top:35px;
   color:var(--verde);
   font-style:italic;
-  font-size:19px;
+  font-size:20px;
 }
 
+/* GALERÍA */
+.gallery{
+  margin:30px auto;
+  max-width:540px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.photo-placeholder{
+  min-height:160px;
+  border:1px dashed #b99b61;
+  background:linear-gradient(145deg,#f7f1e4,#e9e0cf);
+  display:grid;
+  place-items:center;
+  padding:15px;
+  color:#86764f;
+  font-style:italic;
+  line-height:1.5;
+}
+.photo-placeholder:first-child{
+  grid-column:span 2;
+  min-height:210px;
+}
+
+/* ADMINISTRACIÓN */
 #adminScreen{
   min-height:100vh;
   padding:25px 15px;
@@ -276,15 +360,26 @@ button:disabled{
   color:#776d5e;
   line-height:1.5;
 }
+.summary{
+  background:#f5f0e5;
+  padding:15px;
+  line-height:1.8;
+  margin:15px 0;
+}
+@media(max-width:400px){
+  .invite-card{padding:30px 15px}
+  .cover{height:530px}
+}
 </style>
 </head>
 
 <body>
 
+<!-- PORTADA -->
 <section id="coverScreen">
   <div class="cover" id="cover">
     <div class="cover-front">
-      <div class="ornament">✦</div>
+      <div class="ornament">✦ ❦ ✦</div>
       <div class="small-title">NOS CASAMOS</div>
       <h1 class="names">Josué <span class="and">&</span> Damaris</h1>
       <div class="gold-line"></div>
@@ -296,16 +391,18 @@ button:disabled{
 
     <div class="cover-back">
       <div class="ornament">❦</div>
-      <h2 style="font-weight:normal">Un día especial</h2>
-      <p>Nos llena de alegría compartir este momento contigo.</p>
+      <h2 style="font-weight:normal">Un día bendecido</h2>
+      <p>Dos vidas, un mismo camino y Dios como guía de nuestro amor.</p>
       <div class="gold-line"></div>
       <p>Josué & Damaris</p>
     </div>
   </div>
 </section>
 
+<!-- INVITACIÓN -->
 <main id="invitation" class="hidden">
   <div class="invite-card">
+
     <div class="invite-top">CON LA BENDICIÓN DE DIOS</div>
 
     <h1 class="invite-names">
@@ -317,11 +414,19 @@ button:disabled{
     <div class="gold-line"></div>
 
     <p class="invite-text">
-      Tenemos el honor y la alegría de invitarte a celebrar
-      uno de los días más importantes de nuestras vidas.
-      Nos encantaría contar con tu presencia.
+      Dios escribió nuestra historia con amor y hoy nos permite
+      comenzar un nuevo capítulo juntos. Tenemos la alegría de
+      invitarte a celebrar el día en que uniremos nuestras vidas
+      ante Él.
     </p>
 
+    <div class="verse">
+      «El amor es sufrido, es benigno; el amor no tiene envidia,
+      el amor no es jactancioso, no se envanece».
+      <small>1 CORINTIOS 13:4</small>
+    </div>
+
+    <!-- DATOS PERSONALIZADOS -->
     <div class="guest-box">
       <div class="guest-label">INVITACIÓN ESPECIAL PARA</div>
       <div id="guestName">Cargando invitado...</div>
@@ -335,15 +440,72 @@ button:disabled{
     <div class="date-big">16 de enero de 2027</div>
 
     <p class="invite-text">
-      Será un día lleno de amor, alegría y nuevos comienzos.
-      ¡Esperamos celebrar contigo!
+      Nos espera una vida de sueños, promesas y bendiciones.
+      Nos haría muy felices compartir este momento tan especial
+      contigo.
     </p>
 
-    <div class="gold-line"></div>
+    <div class="verse">
+      «Mejores son dos que uno; porque tienen mejor paga de su trabajo».
+      <small>ECLESIASTÉS 4:9</small>
+    </div>
 
+    <p class="quote">
+      «Que nuestro hogar tenga siempre a Dios como fundamento,
+      el amor como lenguaje y la fe como fortaleza».
+    </p>
+
+    <div class="verse">
+      «Por tanto, lo que Dios juntó, no lo separe el hombre».
+      <small>MARCOS 10:9</small>
+    </div>
+
+    <!-- GALERÍA PARA FOTOS FUTURAS -->
+    <section class="gallery">
+      <h2 class="section-title">Nuestra historia de amor</h2>
+      <p class="invite-text">
+        Cada momento nos ha traído hasta aquí.
+        Pronto compartiremos contigo nuestros recuerdos favoritos.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="photo-placeholder">
+          ❤️ Aquí irá nuestra fotografía principal
+        </div>
+        <div class="photo-placeholder">
+          Nuestra primera foto
+        </div>
+        <div class="photo-placeholder">
+          Un recuerdo especial
+        </div>
+        <div class="photo-placeholder">
+          Nuestro camino juntos
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="location-box">
+      <h2 class="section-title">Nuestra celebración</h2>
+      <p>
+        Queremos compartir contigo este día tan especial.
+        Te esperamos para celebrar juntos esta bendición.
+      </p>
+      <a class="location-button"
+         href="https://maps.app.goo.gl/CWiwx73a9EeXsg6Y8"
+         target="_blank" rel="noopener">
+        📍 CÓMO LLEGAR A LA BODA
+      </a>
+    </section>
+
+    <!-- CONFIRMACIÓN -->
     <section class="confirm-box" id="confirmationArea">
       <h3>Confirma tu asistencia</h3>
-      <p>Indica cuántos acompañantes asistirán contigo.</p>
+      <p>
+        Tu presencia será un regalo para nosotros.
+        Indica cuántos acompañantes asistirán contigo.
+      </p>
+
       <label for="companions">Acompañantes adicionales:</label>
       <select id="companions"></select>
 
@@ -353,12 +515,29 @@ button:disabled{
       </button>
 
       <div id="confirmMessage"></div>
+
+      <button class="whatsapp-button hidden"
+        id="whatsappButton"
+        onclick="sendWhatsAppNotification()">
+        ENVIAR CONFIRMACIÓN POR WHATSAPP
+      </button>
     </section>
 
-    <div class="footer">Con cariño, Josué & Damaris</div>
+    <div class="gold-line"></div>
+    <p class="quote">
+      «Y sobre todas estas cosas vestíos de amor,
+      que es el vínculo perfecto».
+      <br><small>COLOSENSES 3:14</small>
+    </p>
+
+    <div class="footer">
+      Con todo nuestro cariño,<br>
+      Josué & Damaris
+    </div>
   </div>
 </main>
 
+<!-- PANEL ADMINISTRATIVO -->
 <section id="adminScreen" class="hidden">
   <div class="admin-card">
     <h1>Administración de invitados</h1>
@@ -377,6 +556,7 @@ button:disabled{
     </div>
 
     <div id="adminPanel" class="hidden">
+
       <div class="admin-section">
         <h2>Agregar invitado</h2>
 
@@ -397,10 +577,14 @@ button:disabled{
       <div class="admin-section">
         <h2>Lista de invitados</h2>
         <p id="guestCount"></p>
+        <div id="guestSummary" class="summary"></div>
         <div id="guestList">Cargando invitados...</div>
       </div>
 
       <div class="admin-section">
+        <button class="secondary" onclick="loadAdminGuests()">
+          ACTUALIZAR ASISTENCIAS
+        </button>
         <button class="secondary" onclick="logoutAdmin()">
           CERRAR SESIÓN
         </button>
@@ -425,6 +609,7 @@ const firebaseConfig = {
 };
 
 const ADMIN_EMAIL = "bodafr9@gmail.com";
+const WHATSAPP_NUMBER = "50241436271";
 
 firebase.initializeApp(firebaseConfig);
 
@@ -454,6 +639,10 @@ function openInvitation() {
     hide("coverScreen");
     show("invitation");
   }, 1500);
+}
+
+function showWhatsAppButton() {
+  show("whatsappButton");
 }
 
 async function loadGuest() {
@@ -510,6 +699,8 @@ async function loadGuest() {
 
       document.getElementById("confirmMessage").textContent =
         "¡Gracias! Tu asistencia ya está confirmada.";
+
+      showWhatsAppButton();
     }
 
   } catch (error) {
@@ -533,6 +724,7 @@ async function confirmAttendance() {
 
   if (currentGuest.confirmed === true) {
     message.textContent = "Esta invitación ya fue confirmada.";
+    showWhatsAppButton();
     return;
   }
 
@@ -556,17 +748,44 @@ async function confirmAttendance() {
     currentGuest.confirmedCompanions = companions;
 
     message.textContent =
-      "¡Gracias por confirmar! Te esperamos en nuestra boda.";
+      "¡Gracias por confirmar! Tu asistencia quedó registrada. " +
+      "Si deseas, envía también el aviso por WhatsApp.";
 
     button.textContent = "ASISTENCIA CONFIRMADA";
     document.getElementById("companions").disabled = true;
 
+    showWhatsAppButton();
+
   } catch (error) {
     console.error(error);
-    message.textContent = "No se pudo confirmar. Intenta nuevamente.";
+    message.textContent =
+      "No se pudo confirmar. Intenta nuevamente.";
     button.disabled = false;
     button.textContent = "CONFIRMAR ASISTENCIA";
   }
+}
+
+/* AVISO POR WHATSAPP */
+function sendWhatsAppNotification() {
+  if (!currentGuest) return;
+
+  const companions = Number(
+    currentGuest.confirmedCompanions || 0
+  );
+
+  const total = 1 + companions;
+
+  const message =
+    "¡Nueva confirmación de asistencia para la boda de Josué y Damaris! 💍%0A%0A" +
+    "Invitado: " + encodeURIComponent(currentGuest.name || "Invitado") + "%0A" +
+    "Mesa: " + encodeURIComponent(currentGuest.table || "--") + "%0A" +
+    "Acompañantes: " + companions + "%0A" +
+    "Total de personas: " + total + "%0A" +
+    "Fecha de la boda: 16 de enero de 2027.";
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+
+  window.open(url, "_blank");
 }
 
 async function loginAdmin() {
@@ -624,174 +843,4 @@ async function addGuest() {
     document.getElementById("newCompanions").value
   );
 
-  const message = document.getElementById("addMessage");
-
-  if (!name ||
-      !Number.isInteger(table) || table < 1 ||
-      !Number.isInteger(maxCompanions) ||
-      maxCompanions < 0 || maxCompanions > 20) {
-    message.textContent =
-      "Revisa el nombre, la mesa y los acompañantes.";
-    return;
-  }
-
-  try {
-    const ref = await db.collection("guests").add({
-      name,
-      table,
-      maxCompanions,
-      confirmed: false,
-      confirmedCompanions: null,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    const link = getInviteLink(ref.id);
-
-    try {
-      await navigator.clipboard.writeText(link);
-      message.textContent = "Invitado agregado. Enlace copiado: " + link;
-    } catch (error) {
-      message.textContent = "Invitado agregado. Enlace: " + link;
-    }
-
-    document.getElementById("newName").value = "";
-    document.getElementById("newTable").value = "";
-    document.getElementById("newCompanions").value = "0";
-
-    await loadAdminGuests();
-
-  } catch (error) {
-    console.error(error);
-    message.textContent = "No se pudo agregar el invitado.";
-  }
-}
-
-async function loadAdminGuests() {
-  if (!adminReady) return;
-
-  const list = document.getElementById("guestList");
-  list.textContent = "Cargando...";
-
-  try {
-    const snapshot = await db.collection("guests")
-      .orderBy("createdAt", "desc")
-      .get();
-
-    list.innerHTML = "";
-
-    let confirmed = 0;
-    let peopleConfirmed = 0;
-
-    document.getElementById("guestCount").textContent =
-      `Total de invitaciones: ${snapshot.size}`;
-
-    snapshot.forEach(doc => {
-      const guest = doc.data();
-
-      if (guest.confirmed === true) {
-        confirmed++;
-        peopleConfirmed += 1 +
-          Number(guest.confirmedCompanions || 0);
-      }
-
-      const row = document.createElement("div");
-      row.className = "guest-row";
-
-      const title = document.createElement("strong");
-      title.textContent = guest.name || "Sin nombre";
-
-      const details = document.createElement("div");
-      details.textContent =
-        `Mesa ${guest.table} · ${guest.maxCompanions} acompañantes autorizados`;
-
-      const status = document.createElement("div");
-      status.textContent = guest.confirmed
-        ? `CONFIRMADO · ${1 + Number(guest.confirmedCompanions || 0)} personas`
-        : "PENDIENTE";
-
-      const copyButton = document.createElement("button");
-      copyButton.className = "secondary";
-      copyButton.textContent = "COPIAR ENLACE";
-      copyButton.onclick = () => copyInvite(doc.id);
-
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "danger";
-      deleteButton.textContent = "ELIMINAR";
-      deleteButton.onclick = () => deleteGuest(doc.id, guest.name);
-
-      row.append(title, details, status, copyButton, deleteButton);
-      list.appendChild(row);
-    });
-
-    const summary = document.createElement("p");
-    summary.className = "note";
-    summary.textContent =
-      `Confirmados: ${confirmed} · Pendientes: ${snapshot.size-confirmed} · Personas confirmadas: ${peopleConfirmed}`;
-
-    list.prepend(summary);
-
-    if (snapshot.empty) {
-      list.textContent = "Todavía no hay invitados registrados.";
-    }
-
-  } catch (error) {
-    console.error(error);
-    list.textContent = "No se pudo cargar la lista de invitados.";
-  }
-}
-
-async function copyInvite(id) {
-  const link = getInviteLink(id);
-
-  try {
-    await navigator.clipboard.writeText(link);
-    alert("Enlace copiado. Ya puedes enviarlo por WhatsApp.");
-  } catch (error) {
-    prompt("Copia este enlace:", link);
-  }
-}
-
-async function deleteGuest(id, name) {
-  if (!adminReady) return;
-
-  if (!confirm(`¿Eliminar la invitación de ${name}?`)) return;
-
-  try {
-    await db.collection("guests").doc(id).delete();
-    await loadAdminGuests();
-  } catch (error) {
-    console.error(error);
-    alert("No se pudo eliminar el invitado.");
-  }
-}
-
-/* INICIO */
-if (isAdminPage) {
-  hide("coverScreen");
-  hide("invitation");
-  show("adminScreen");
-
-  auth.onAuthStateChanged(async user => {
-    if (user && user.email &&
-        user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-      adminReady = true;
-      show("adminPanel");
-      hide("loginArea");
-      await loadAdminGuests();
-    } else {
-      adminReady = false;
-      hide("adminPanel");
-      show("loginArea");
-    }
-  });
-
-} else {
-  show("coverScreen");
-  hide("adminScreen");
-  hide("invitation");
-  loadGuest();
-}
-</script>
-
-</body>
-</html>
+  const 
