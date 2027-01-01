@@ -13,8 +13,8 @@
 
 .pantalla-apertura{position:fixed;inset:0;z-index:10000;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px 20px;color:#fff;background:linear-gradient(135deg,rgba(35,43,29,.92),rgba(89,99,67,.88)),url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center/cover}
 .apertura-marco{width:min(620px,100%);padding:48px 24px;border:1px solid var(--dorado);outline:1px solid rgba(198,173,117,.35);outline-offset:8px}
-.apertura-intro{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3eee4;margin:22px 0 8px}
-.apertura-marco h1{font-size:clamp(38px,9vw,66px);font-weight:500;line-height:1.05;color:#fff;margin:8px 0 18px;overflow-wrap:anywhere}
+.apertura-intro{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:700;margin:22px 0 5px}
+.apertura-marco h1{font-size:clamp(38px,9vw,66px);font-weight:500;line-height:1.05;color:#fff;margin:5px 0 18px;overflow-wrap:anywhere}
 .apertura-novios{font:34px "Cormorant Garamond";margin:18px 0 4px}.apertura-novios span{color:var(--dorado);font-style:italic}.apertura-fecha{font-size:11px;letter-spacing:4px;margin:8px 0 28px}#btnAbrirInvitacion{min-width:210px;padding:16px 24px}
 
 </style>
@@ -22,7 +22,7 @@
 <body>
 <section id="pantallaApertura" class="pantalla-apertura">
 <div class="apertura-marco"><div class="etiqueta">Con la bendición de Dios</div><div class="linea"></div>
-<p class="apertura-intro">Una invitación especial para</p><h1 id="nombreInvitadoApertura">Nuestros invitados</h1>
+<p class="apertura-intro" id="tipoInvitadoApertura">INVITACIÓN PERSONAL</p><h1 id="nombreInvitadoApertura">Nuestros invitados</h1>
 <div class="linea"></div><p class="apertura-novios">Josué <span>&</span> Damaris</p><p class="apertura-fecha">16 · ENERO · 2027</p>
 <button type="button" class="btn btn-dorado" id="btnAbrirInvitacion" onclick="abrirInvitacion()">Abrir invitación</button></div></section>
 <main id="invitacion" class="oculto">
@@ -84,7 +84,7 @@ async function iniciar(){if(obtenerParametro("admin")==="1"){$("pantallaApertura
 function actualizarContador(){let d=FECHA_BODA-Date.now();if(d<=0){$("contador").innerHTML="<p>¡Hoy celebramos nuestro gran día!</p>";return}$("dias").textContent=Math.floor(d/86400000);$("horas").textContent=Math.floor(d%86400000/3600000);$("minutos").textContent=Math.floor(d%3600000/60000);$("segundos").textContent=Math.floor(d%60000/1000)}
 actualizarContador();setInterval(actualizarContador,1000);
 async function consultarInvitacion(id){const {data,error}=await sb.rpc("get_wedding_invitation",{p_id:id});if(error)throw error;const g=Array.isArray(data)?data[0]:data;if(!g?.id)throw Error("No encontramos esta invitación.");return g}
-async function cargarInvitacionPublica(){const id=obtenerParametro("id");if(!id)return;try{invitacionActual=await consultarInvitacion(id);const g=invitacionActual,individual=g.invitation_type==="individual";const nombre=(g.family_name||"Invitado").trim();$("nombreInvitadoApertura").textContent=individual?(nombre.toLowerCase().startsWith("invitado")?nombre:"Invitado "+nombre):(nombre.toLowerCase().startsWith("familia")?nombre:"Familia "+nombre);$("nombreFamilia").textContent=g.family_name||"Invitado";$("detalleFamilia").textContent=individual?"Esta invitación es personal y está reservada para una persona.":"Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";$("datosFamilia").classList.remove("oculto");$("mesaFamilia").textContent=g.table_number||"Por asignar";$("cuposFamilia").textContent=g.max_guests;
+async function cargarInvitacionPublica(){const id=obtenerParametro("id");if(!id)return;try{invitacionActual=await consultarInvitacion(id);const g=invitacionActual,individual=g.invitation_type==="individual";const nombre=(g.family_name||"Invitado").trim().replace(/^(familia|invitado(?:\s+individual)?)\s+/i,"").trim();$("tipoInvitadoApertura").textContent=individual?"INVITADO":"FAMILIA";$("nombreInvitadoApertura").textContent=nombre|| (individual?"Invitado":"Invitados");$("nombreFamilia").textContent=g.family_name||"Invitado";$("detalleFamilia").textContent=individual?"Esta invitación es personal y está reservada para una persona.":"Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";$("datosFamilia").classList.remove("oculto");$("mesaFamilia").textContent=g.table_number||"Por asignar";$("cuposFamilia").textContent=g.max_guests;
 $("preguntaFamilia").classList.toggle("oculto",individual);$("preguntaIndividual").classList.toggle("oculto",!individual);
 const sel=$("cantidadConfirmada");sel.innerHTML="";for(let i=0;i<=Number(g.max_guests);i++){let o=document.createElement("option");o.value=i;o.textContent=i===0?"No podremos asistir":`${i} ${i===1?"persona":"personas"}`;sel.appendChild(o)}
 if(individual){$("respuestaIndividual").value=String(g.confirmed===true?1:g.confirmed===false?0:1);$("estadoConfirmacion").textContent=g.confirmed===true?"Tu respuesta registrada es: Sí asistiré.":g.confirmed===false?"Tu respuesta registrada es: No podré asistir.":"Aún no has respondido."}else{sel.value=String(g.confirmed_people??g.max_guests);$("estadoConfirmacion").textContent=g.confirmed===null?"Aún no has confirmado tu asistencia.":g.confirmed?"Tu familia registró "+g.confirmed_people+" persona(s).":"Tu familia indicó que no podrá asistir."}
