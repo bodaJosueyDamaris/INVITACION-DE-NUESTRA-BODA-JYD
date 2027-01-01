@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -273,7 +272,7 @@ th{background:#f4f1e9;color:var(--verde)}
 
       <div id="modificacionesAgotadas" class="modificaciones-agotadas oculto">
         <h3>Oportunidades agotadas</h3>
-        <p id="textoOportunidadesAgotadas">Has utilizado todas tus oportunidades de modificación. Si aún hay personas de tu familia que asistirán a nuestra celebración, puedes comunicarte con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos tu solicitud.</p>
+        <p id="textoOportunidadesAgotadas">Si ya utilizó sus dos oportunidades de modificación y aún tiene personas de su familia que asistirán a nuestra celebración, puede comunicarse con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos su solicitud.</p>
         <button class="btn btn-whatsapp" onclick="solicitarModificacionAdicional()">HABLAR CON LOS ADMINISTRADORES</button>
       </div>
 
@@ -387,10 +386,10 @@ th{background:#f4f1e9;color:var(--verde)}
 
     <div class="admin-seccion">
       <h2>Resumen por mesa</h2>
-      <p>Cada mesa tiene una capacidad máxima de 10 personas.</p>
+      <p>La capacidad máxima es de 10 cupos autorizados por mesa. Los espacios disponibles se calculan según las personas que realmente confirmaron.</p>
       <div class="tabla-wrap">
         <table>
-          <thead><tr><th>Mesa</th><th>Familias</th><th>Cupos asignados</th><th>Confirmados</th><th>Cupos disponibles</th></tr></thead>
+          <thead><tr><th>Mesa</th><th>Familias</th><th>Cupos autorizados</th><th>Personas confirmadas</th><th>Espacios disponibles</th></tr></thead>
           <tbody id="tablaMesas"></tbody>
         </table>
       </div>
@@ -402,7 +401,7 @@ th{background:#f4f1e9;color:var(--verde)}
 
     <div class="admin-seccion">
       <h2>Reporte general</h2>
-      <p>Prepara un resumen de las confirmaciones para enviarlo por WhatsApp.</p>
+      <p>Prepara un resumen de las confirmaciones y los espacios disponibles de cada mesa para enviarlo por WhatsApp.</p>
       <button class="btn btn-dorado" onclick="enviarReporteGeneral()">Enviar reporte por WhatsApp</button>
     </div>
 
@@ -543,7 +542,7 @@ function actualizarEstadoModificaciones(){
   if(yaRespondio&&usado>=limite){
     agotadas.classList.remove("oculto");
     $("textoOportunidadesAgotadas").textContent=
-      `Has utilizado tus ${limite} oportunidades de modificación. Si aún hay personas de tu familia que asistirán a nuestra celebración, puedes comunicarte con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos tu solicitud.`;
+      `Si ya utilizó sus ${limite} oportunidades de modificación y aún tiene personas de su familia que asistirán a nuestra celebración, puede comunicarse con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos su solicitud.`;
     return;
   }
 
@@ -900,7 +899,11 @@ function estadoFamilia(familia){
 function actualizarEstadisticas(){
   const total=familias.length;
   const respondidas=familias.filter(f=>f.confirmed!==null&&f.confirmed!==undefined).length;
-  const personas=familias.reduce((s,f)=>s+Number(f.confirmed_people||0),0);
+
+  const personas=familias.reduce((s,f)=>{
+    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+  },0);
+
   const cuposAsignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
 
   $("totalFamilias").textContent=total;
@@ -936,7 +939,7 @@ function renderFamilias(){
       <td><strong>${escapar(f.family_name)}</strong></td>
       <td>${escapar(f.table_number)}</td>
       <td>${Number(f.max_guests||0)}</td>
-      <td>${Number(f.confirmed_people||0)}</td>
+      <td>${f.confirmed===true?Number(f.confirmed_people||0):0}</td>
       <td><span class="estado ${clase}">${estado}</span></td>
       <td>${modificaciones} / ${limite}</td>
       <td>
@@ -962,7 +965,10 @@ function obtenerResumenMesas(){
 
     mesas[mesa].familias++;
     mesas[mesa].cupos+=Number(f.max_guests||0);
-    mesas[mesa].confirmados+=Number(f.confirmed_people||0);
+
+    if(f.confirmed===true){
+      mesas[mesa].confirmados+=Number(f.confirmed_people||0);
+    }
   });
 
   return mesas;
@@ -975,12 +981,14 @@ function renderMesas(){
     .sort((a,b)=>a.localeCompare(b,"es",{numeric:true}))
     .map(m=>{
       const d=mesas[m];
+      const disponibles=Math.max(0,CAPACIDAD_MESA-d.confirmados);
+
       return `<tr>
-        <td>${escapar(m)}</td>
+        <td><strong>${escapar(m)}</strong></td>
         <td>${d.familias}</td>
-        <td>${d.cupos} / ${CAPACIDAD_MESA}</td>
+        <td>${d.cupos} de ${CAPACIDAD_MESA}</td>
         <td>${d.confirmados}</td>
-        <td>${Math.max(0,CAPACIDAD_MESA-d.cupos)}</td>
+        <td><strong>${disponibles}</strong> de ${CAPACIDAD_MESA}</td>
       </tr>`;
     }).join("");
 }
@@ -1000,17 +1008,18 @@ $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   }
 
   const cuposAsignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+
   const cuposMesa=familias
     .filter(f=>String(f.table_number)===String(table_number))
     .reduce((s,f)=>s+Number(f.max_guests||0),0);
 
   if(cuposAsignados+max_guests>CAPACIDAD_TOTAL){
-    mostrarMensaje("mensajeNuevaFamilia",`No es posible agregar esta familia. Solo quedan ${Math.max(0,CAPACIDAD_TOTAL-cuposAsignados)} cupos disponibles de los 150.`,`error`);
+    mostrarMensaje("mensajeNuevaFamilia",`No es posible agregar esta familia. Solo quedan ${Math.max(0,CAPACIDAD_TOTAL-cuposAsignados)} cupos disponibles de los 150.`,"error");
     return;
   }
 
   if(cuposMesa+max_guests>CAPACIDAD_MESA){
-    mostrarMensaje("mensajeNuevaFamilia",`La mesa ${table_number} ya tiene ${cuposMesa} cupos asignados. No puede superar los 10 lugares.`,`error`);
+    mostrarMensaje("mensajeNuevaFamilia",`La mesa ${table_number} ya tiene ${cuposMesa} cupos asignados. No puede superar los 10 lugares.`,"error");
     return;
   }
 
@@ -1089,6 +1098,8 @@ function reporteFamilia(id){
   const f=familias.find(x=>x.id===id);
   if(!f)return;
 
+  const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+
   const mensaje=
 `REPORTE DE INVITACIÓN
 Boda de Josué y Damaris
@@ -1096,7 +1107,7 @@ Boda de Josué y Damaris
 Familia: ${f.family_name}
 Mesa: ${f.table_number}
 Cupos autorizados: ${f.max_guests}
-Personas confirmadas: ${f.confirmed_people||0}
+Personas confirmadas: ${confirmados}
 Estado: ${estadoFamilia(f)}
 Modificaciones utilizadas: ${Number(f.modifications_used||0)} de ${Number(f.modification_limit??2)}
 Enlace: ${enlaceFamilia(f.id)}`;
@@ -1104,34 +1115,70 @@ Enlace: ${enlaceFamilia(f.id)}`;
   mensajeWhatsApp(mensaje);
 }
 
-/* REPORTE GENERAL */
+/* REPORTE GENERAL POR WHATSAPP */
 function enviarReporteGeneral(){
   const total=familias.length;
   const confirmadas=familias.filter(f=>f.confirmed===true).length;
   const noAsisten=familias.filter(f=>f.confirmed===false).length;
-  const pendientes=familias.filter(f=>f.confirmed===null||f.confirmed===undefined).length;
-  const personas=familias.reduce((s,f)=>s+Number(f.confirmed_people||0),0);
+  const pendientes=familias.filter(f=>f.confirmed==null).length;
+
+  const personas=familias.reduce((s,f)=>{
+    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+  },0);
+
   const cupos=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+
+  const mesas=obtenerResumenMesas();
 
   let mensaje=
 `REPORTE GENERAL
 Boda de Josué y Damaris
 16 de enero de 2027
 
+FAMILIAS:
 Familias invitadas: ${total}
 Familias confirmadas: ${confirmadas}
 Familias que no asistirán: ${noAsisten}
 Familias pendientes: ${pendientes}
 
+PERSONAS:
 Personas confirmadas: ${personas}
-Cupos asignados: ${cupos}
-Cupos disponibles de 150: ${Math.max(0,CAPACIDAD_TOTAL-cupos)}
+Cupos autorizados: ${cupos}
+Cupos disponibles del total de 150: ${Math.max(0,CAPACIDAD_TOTAL-cupos)}
 
+RESUMEN POR MESA
+`;
+
+  Object.keys(mesas)
+    .sort((a,b)=>a.localeCompare(b,"es",{numeric:true}))
+    .forEach(m=>{
+      const d=mesas[m];
+      const disponibles=Math.max(0,CAPACIDAD_MESA-d.confirmados);
+
+      mensaje+=`
+MESA ${m}
+Familias asignadas: ${d.familias}
+Cupos autorizados: ${d.cupos} de ${CAPACIDAD_MESA}
+Personas confirmadas: ${d.confirmados}
+Espacios disponibles: ${disponibles} de ${CAPACIDAD_MESA}
+`;
+    });
+
+  mensaje+=`
 DETALLE POR FAMILIA:
 `;
 
   familias.forEach(f=>{
-    mensaje+=`\n${f.family_name} | Mesa ${f.table_number} | ${f.confirmed_people||0}/${f.max_guests} personas | ${estadoFamilia(f)} | Cambios: ${Number(f.modifications_used||0)}/${Number(f.modification_limit??2)}`;
+    const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+
+    mensaje+=`
+${f.family_name}
+Mesa: ${f.table_number}
+Confirmados: ${confirmados}
+Cupos autorizados: ${f.max_guests}
+Estado: ${estadoFamilia(f)}
+Cambios: ${Number(f.modifications_used||0)}/${Number(f.modification_limit??2)}
+`;
   });
 
   mensajeWhatsApp(mensaje);
@@ -1146,32 +1193,54 @@ function construirReporteMesas(){
 
   ordenadas.forEach(mesa=>{
     const datos=mesas[mesa];
+
     const miembros=familias
       .filter(f=>String(f.table_number||"Sin asignar")===mesa)
       .sort((a,b)=>String(a.family_name).localeCompare(String(b.family_name),"es"));
 
+    const disponibles=Math.max(0,CAPACIDAD_MESA-datos.confirmados);
+
     contenido+=`
       <section class="mesa">
         <h2>Mesa ${escapar(mesa)}</h2>
-        <p class="resumen">${datos.familias} familias · ${datos.cupos} de 10 lugares asignados · ${datos.confirmados} personas confirmadas · ${Math.max(0,10-datos.cupos)} lugares libres</p>
+        <p class="resumen">
+          ${datos.familias} familias ·
+          ${datos.cupos} cupos autorizados de 10 ·
+          ${datos.confirmados} personas confirmadas ·
+          ${disponibles} espacios disponibles según confirmaciones
+        </p>
         <table>
-          <thead><tr><th>Familia</th><th>Cupos asignados</th><th>Confirmados</th><th>Estado</th></tr></thead>
-          <tbody>
-          ${miembros.map(f=>`
+          <thead>
             <tr>
-              <td>${escapar(f.family_name)}</td>
-              <td>${Number(f.max_guests||0)}</td>
-              <td>${Number(f.confirmed_people||0)}</td>
-              <td>${escapar(estadoFamilia(f))}</td>
+              <th>Familia</th>
+              <th>Cupos autorizados</th>
+              <th>Confirmados</th>
+              <th>Estado</th>
             </tr>
-          `).join("")}
+          </thead>
+          <tbody>
+          ${miembros.map(f=>{
+            const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+
+            return `
+              <tr>
+                <td>${escapar(f.family_name)}</td>
+                <td>${Number(f.max_guests||0)}</td>
+                <td>${confirmados}</td>
+                <td>${escapar(estadoFamilia(f))}</td>
+              </tr>
+            `;
+          }).join("")}
           </tbody>
         </table>
       </section>`;
   });
 
   const asignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
-  const confirmados=familias.reduce((s,f)=>s+Number(f.confirmed_people||0),0);
+
+  const confirmados=familias.reduce((s,f)=>{
+    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+  },0);
 
   return `
   <!DOCTYPE html>
@@ -1184,30 +1253,38 @@ function construirReporteMesas(){
       body{font-family:Arial,sans-serif;color:#424638;margin:30px}
       h1{color:#596343;text-align:center}
       .sub{text-align:center;color:#777}
-      .totales{background:#f8f5ea;border:1px solid #c6ad75;padding:15px;margin:25px 0;text-align:center}
+      .totales{background:#f8f5ea;border:1px solid #c6ad75;padding:15px;margin:25px 0;text-align:center;line-height:2}
       .mesa{margin:25px 0;page-break-inside:avoid;border:1px solid #c6ad75;padding:15px}
       .mesa h2{color:#596343;margin:0 0 8px}
-      .resumen{font-size:13px;color:#777}
+      .resumen{font-size:13px;color:#777;line-height:1.7}
       table{width:100%;border-collapse:collapse;font-size:13px}
       th,td{border:1px solid #ddd;padding:9px;text-align:left}
       th{background:#f4f1e9;color:#596343}
       .acciones{text-align:center;margin:25px}
       button{padding:12px 20px;background:#596343;color:white;border:0;cursor:pointer}
-      @media print{.acciones{display:none}body{margin:12px}}
+      @media print{
+        .acciones{display:none}
+        body{margin:12px}
+      }
     </style>
   </head>
   <body>
     <h1>Josué & Damaris</h1>
     <p class="sub">Distribución de familias por mesa · 16 de enero de 2027</p>
+
     <div class="totales">
       <strong>Resumen general</strong><br>
-      Familias: ${familias.length}<br>
-      Cupos autorizados: ${asignados} de 150<br>
-      Cupos disponibles: ${Math.max(0,150-asignados)}<br>
+      Familias invitadas: ${familias.length}<br>
+      Cupos autorizados: ${asignados} de ${CAPACIDAD_TOTAL}<br>
+      Cupos disponibles del total: ${Math.max(0,CAPACIDAD_TOTAL-asignados)}<br>
       Personas confirmadas: ${confirmados}
     </div>
+
     ${contenido||"<p>No hay familias registradas.</p>"}
-    <div class="acciones"><button onclick="window.print()">Imprimir o guardar como PDF</button></div>
+
+    <div class="acciones">
+      <button onclick="window.print()">Imprimir o guardar como PDF</button>
+    </div>
   </body>
   </html>`;
 }
@@ -1219,6 +1296,7 @@ function abrirDistribucionMesas(){
   }
 
   const ventana=window.open("","_blank");
+
   if(!ventana){
     alert("Tu navegador bloqueó la ventana. Permite las ventanas emergentes para este sitio.");
     return;
@@ -1241,6 +1319,7 @@ async function subirFotos(){
   }
 
   const archivos=Array.from($("archivosFotos").files||[]);
+
   if(!archivos.length){
     alert("Selecciona al menos una fotografía.");
     return;
@@ -1270,7 +1349,10 @@ async function subirFotos(){
       );
 
       const resultado=await respuesta.json();
-      if(!respuesta.ok)throw new Error(resultado.error?.message||"Error de Cloudinary.");
+
+      if(!respuesta.ok){
+        throw new Error(resultado.error?.message||"Error de Cloudinary.");
+      }
 
       const {error}=await sb.from("wedding_photos").insert({
         url:resultado.secure_url,
@@ -1282,6 +1364,7 @@ async function subirFotos(){
       if(error)throw error;
 
       estado.innerHTML+=`<div class="mensaje ok">Fotografía subida: ${escapar(archivo.name)}</div>`;
+
     }catch(error){
       console.error(error);
       estado.innerHTML+=`<div class="mensaje error">${escapar(error.message)}</div>`;
@@ -1315,6 +1398,7 @@ async function cargarFotosAdmin(){
         </div>
       `).join("")
       :"<p>No hay fotografías cargadas.</p>";
+
   }catch(error){
     console.error(error);
     $("listaFotosAdmin").innerHTML="<p>No se pudieron cargar las fotografías.</p>";
@@ -1326,11 +1410,13 @@ async function eliminarFoto(id){
 
   try{
     const {error}=await sb.from("wedding_photos").delete().eq("id",id);
+
     if(error)throw error;
 
     alert("La fotografía fue retirada de la galería.");
     await cargarFotosAdmin();
     await cargarGaleria();
+
   }catch(error){
     alert("No se pudo quitar la fotografía: "+error.message);
   }
