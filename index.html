@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,9 +18,10 @@
   --verde2:#285747;
   --dorado:#c9a45c;
   --crema:#f8f3e8;
-  --blanco:#fff;
+  --crema2:#eee8da;
   --texto:#35443d;
-  --sombra:0 12px 35px rgba(24,61,50,.12);
+  --blanco:#fff;
+  --sombra:0 15px 45px rgba(24,61,50,.10);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,73 +31,209 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 .oculto{display:none!important}
-.contenedor{width:min(1100px,92%);margin:auto}
-.seccion{padding:65px 0;text-align:center}
+.contenedor{width:min(1100px,91%);margin:auto}
+.seccion{padding:85px 0;text-align:center}
 .etiqueta{
-  color:var(--dorado);letter-spacing:4px;font-size:11px;
-  font-weight:700;text-transform:uppercase
+  color:var(--dorado);letter-spacing:4px;font-size:10px;
+  font-weight:700;text-transform:uppercase;
 }
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif}
-h2{font-size:clamp(36px,6vw,54px);color:var(--verde);font-weight:500;margin:10px 0 18px}
-p{line-height:1.8}
+h2{
+  font-size:clamp(39px,6vw,58px);color:var(--verde);
+  font-weight:500;margin:12px 0 22px;line-height:1.05;
+}
+p{line-height:1.9;font-size:14px}
 .btn{
-  border:0;border-radius:30px;padding:13px 22px;
-  background:var(--verde);color:white;font-weight:600;
-  transition:.2s;display:inline-block;text-decoration:none
+  border:1px solid var(--verde);border-radius:3px;
+  padding:14px 25px;background:var(--verde);color:white;
+  font-size:11px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;transition:.25s;
+  display:inline-block;
 }
 .btn:hover{background:var(--verde2);transform:translateY(-2px)}
-.btn-dorado{background:var(--dorado);color:#fff}
-.btn-claro{background:#eee8da;color:var(--verde)}
-.btn-peligro{background:#a53e3e}
-.btn-secundario{background:#687b70}
+.btn-dorado{background:var(--dorado);border-color:var(--dorado);color:white}
+.btn-claro{background:#eee8da;color:var(--verde);border-color:#eee8da}
+.btn-peligro{background:#a53e3e;border-color:#a53e3e}
+.btn-secundario{background:#687b70;border-color:#687b70}
 input,select{
-  width:100%;padding:13px;border:1px solid #d9d4c8;
-  border-radius:9px;background:#fff;color:#263b32;outline:none
+  width:100%;padding:13px;border:1px solid #ddd6c8;
+  border-radius:4px;background:#fff;color:#263b32;outline:none;
 }
 input:focus,select:focus{border-color:var(--dorado)}
 label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0 6px}
 .card{
-  background:white;border-radius:18px;padding:24px;
-  box-shadow:var(--sombra);margin:15px auto
+  background:white;border:1px solid rgba(201,164,92,.25);
+  padding:30px;box-shadow:var(--sombra);margin:18px auto;
 }
+.linea-dorada{width:65px;height:1px;background:var(--dorado);margin:25px auto}
+.frase{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(25px,4vw,34px);color:var(--verde);
+  font-style:italic;line-height:1.35;
+}
+
+/* PORTADA */
 .hero{
-  min-height:95vh;display:flex;align-items:center;justify-content:center;
-  text-align:center;color:white;padding:50px 20px;position:relative;
-  background:linear-gradient(135deg,rgba(15,43,34,.88),rgba(24,61,50,.72)),
-  url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center/cover;
+  min-height:100svh;display:flex;align-items:center;
+  justify-content:center;text-align:center;color:white;
+  padding:65px 20px;position:relative;overflow:hidden;
+  background:
+  linear-gradient(135deg,rgba(12,34,27,.83),rgba(24,61,50,.64)),
+  url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
 }
-.hero-contenido{max-width:750px}
-.hero .sobrelinea{letter-spacing:5px;font-size:12px}
-.hero h1{font-size:clamp(65px,12vw,115px);font-weight:400;line-height:.9;margin:25px 0}
+.hero:before{
+  content:"";position:absolute;inset:18px;
+  border:1px solid rgba(201,164,92,.65);
+  pointer-events:none;
+}
+.hero-contenido{max-width:750px;position:relative;z-index:1}
+.hero .sobrelinea{letter-spacing:5px;font-size:10px;font-weight:600}
+.hero h1{
+  font-size:clamp(72px,13vw,125px);font-weight:400;
+  line-height:.78;margin:35px 0;
+}
 .hero .amp{color:var(--dorado);font-style:italic}
-.hero .fecha{letter-spacing:4px;font-size:14px;margin:25px 0}
-.linea-dorada{width:75px;height:1px;background:var(--dorado);margin:25px auto}
-.frase{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--verde);font-style:italic}
+.hero .fecha{letter-spacing:5px;font-size:12px;margin:30px 0}
+.hero p{max-width:540px;margin:20px auto;font-size:13px;color:#f3eee4}
+.hero .btn{margin-top:20px}
+
+/* NAVEGACIÓN DECORATIVA */
+.separador{
+  display:flex;align-items:center;justify-content:center;
+  gap:15px;color:var(--dorado);margin:25px auto;
+}
+.separador:before,.separador:after{
+  content:"";height:1px;width:45px;background:var(--dorado);
+}
+
+/* CUENTA REGRESIVA */
+.seccion-suave{background:var(--crema2)}
+.contador{
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin:35px 0;
+}
+.contador div{
+  background:white;padding:20px 15px;min-width:85px;
+  border:1px solid rgba(201,164,92,.3);
+  box-shadow:var(--sombra);
+}
+.contador strong{
+  display:block;font-family:"Cormorant Garamond",serif;
+  font-size:38px;font-weight:500;color:var(--verde);
+}
+.contador small{font-size:9px;letter-spacing:2px;color:#85765c}
+
+/* HORARIOS */
 .dos-columnas{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.bloque-hora{background:var(--verde);color:white;padding:25px;border-radius:16px}
-.bloque-hora h3{font-size:30px;margin:5px}
-.contador{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
-.contador div{background:white;box-shadow:var(--sombra);padding:16px;min-width:75px;border-radius:12px}
-.contador strong{display:block;font-size:28px;color:var(--verde)}
-.contador small{font-size:10px;letter-spacing:1px}
-.mapa{width:100%;height:300px;border:0;border-radius:15px}
-.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.galeria img{width:100%;height:230px;object-fit:cover;border-radius:13px}
-.galeria figure{margin:0}
-.galeria figcaption{font-size:12px;padding:8px}
-.pie{background:var(--verde);color:white;padding:40px 15px;text-align:center}
-.pie .serif{font-size:36px;color:var(--dorado)}
+.bloque-hora{
+  padding:35px 25px;background:var(--verde);color:white;
+  border:1px solid var(--dorado);position:relative;
+}
+.bloque-hora:after{
+  content:"";position:absolute;inset:7px;
+  border:1px solid rgba(201,164,92,.35);pointer-events:none;
+}
+.bloque-hora .etiqueta{position:relative;z-index:1}
+.bloque-hora h3{
+  font-size:48px;font-weight:400;margin:12px 0;
+  color:#fff;position:relative;z-index:1;
+}
+.bloque-hora p{
+  font-size:12px;color:#f2eadb;
+  position:relative;z-index:1;margin:8px auto;max-width:290px;
+}
+.bloque-hora .hora-nota{
+  color:#e5c98e;font-size:11px;font-style:italic;
+}
+
+/* UBICACIÓN */
+.mapa{width:100%;height:310px;border:0;margin-top:25px}
+.mapa-marco{padding:8px;border:1px solid var(--dorado);background:white}
+
+/* INVITACIÓN FAMILIAR */
+.familia-card{
+  max-width:650px;background:white;margin:25px auto;
+  padding:35px;border:1px solid rgba(201,164,92,.5);
+  box-shadow:var(--sombra);
+}
+.familia-card h3{font-size:38px;font-weight:500;margin:12px 0;color:var(--verde)}
+.datos-familia{
+  background:var(--crema);padding:15px;margin:20px 0;
+}
+.datos-familia p{margin:7px}
+
+/* GALERÍA */
+.galeria{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:35px;
+}
+.galeria figure{
+  margin:0;background:white;padding:7px;
+  box-shadow:var(--sombra);overflow:hidden;
+}
+.galeria img{
+  width:100%;height:280px;object-fit:cover;
+  display:block;transition:transform .5s;
+}
+.galeria figure:hover img{transform:scale(1.04)}
+.galeria figcaption{font-size:11px;padding:10px}
+
+/* MÚSICA */
+.musica-card{
+  max-width:650px;margin:30px auto 0;
+  background:var(--verde);color:white;padding:25px;
+  border:1px solid var(--dorado);
+}
+.video-boda{
+  position:relative;width:100%;aspect-ratio:16/9;
+  overflow:hidden;background:#102820;
+}
+.video-boda iframe{width:100%;height:100%;border:0}
+.controles-musica{
+  display:flex;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin-top:20px;
+}
+.controles-musica button{
+  background:transparent;color:white;border:1px solid var(--dorado);
+  padding:11px 17px;font-size:11px;letter-spacing:1px;
+}
+.controles-musica button:hover{background:var(--dorado)}
+.estado-musica{font-size:11px;color:#e7d6ad;margin-top:12px}
+
+/* PIE */
+.pie{
+  background:var(--verde);color:white;
+  padding:55px 15px;text-align:center;
+  border-top:3px solid var(--dorado);
+}
+.pie .serif{font-size:48px;color:var(--dorado)}
+.pie p{font-size:12px}
+
+/* ADMINISTRADOR */
 #adminPanel{background:#f2f0e9;min-height:100vh;padding:25px 0 60px}
-.admin-cabecera{background:var(--verde);color:white;padding:25px;border-radius:16px;margin-bottom:20px}
-.admin-cabecera h1{font-size:38px;margin:0}
+.admin-cabecera{
+  background:var(--verde);color:white;padding:30px;
+  border:1px solid var(--dorado);margin-bottom:20px;
+}
+.admin-cabecera h1{font-size:42px;margin:5px 0}
 .admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.estadistica{background:white;padding:18px;border-radius:12px;box-shadow:var(--sombra)}
-.estadistica strong{display:block;font-size:28px;color:var(--verde)}
-.estadistica small{font-size:11px}
-.admin-seccion{background:white;padding:20px;border-radius:14px;margin:18px 0;box-shadow:var(--sombra)}
-.admin-seccion h2{font-size:30px}
+.estadistica{
+  background:white;padding:20px;border:1px solid #e8dfcc;
+  box-shadow:var(--sombra);
+}
+.estadistica strong{
+  display:block;font-size:30px;color:var(--verde);
+  font-family:"Cormorant Garamond",serif;
+}
+.estadistica small{font-size:10px;letter-spacing:1px}
+.admin-seccion{
+  background:white;padding:22px;margin:18px 0;
+  box-shadow:var(--sombra);border:1px solid #eee7d9;
+}
+.admin-seccion h2{font-size:32px}
 .admin-form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tabla-wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}
@@ -107,20 +245,24 @@ th{background:#f4f1e9;color:var(--verde)}
 .estado.pendiente{background:#f4ecd4;color:#80601c}
 .acciones{display:flex;flex-wrap:wrap;gap:6px}
 .acciones .btn{padding:8px 11px;font-size:10px}
-.mensaje{padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
+.mensaje{padding:12px;margin:12px 0;font-size:13px}
 .mensaje.error{background:#f8dfdf;color:#8c2929}
 .mensaje.ok{background:#e1f1e5;color:#205c35}
 .foto-admin{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:10px 0}
-.foto-admin img{width:75px;height:65px;object-fit:cover;border-radius:8px}
+.foto-admin img{width:75px;height:65px;object-fit:cover}
 .pie-admin{font-size:12px;color:#777;text-align:center;margin-top:25px}
 #estadoConexion{font-size:12px}
+
 @media(max-width:700px){
- .dos-columnas{grid-template-columns:1fr}
- .galeria{grid-template-columns:repeat(2,1fr)}
- .galeria img{height:170px}
- .admin-grid{grid-template-columns:repeat(2,1fr)}
- .admin-form-grid{grid-template-columns:1fr}
- .seccion{padding:48px 0}
+  .seccion{padding:60px 0}
+  .dos-columnas{grid-template-columns:1fr}
+  .galeria{grid-template-columns:repeat(2,1fr);gap:9px}
+  .galeria img{height:180px}
+  .admin-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-form-grid{grid-template-columns:1fr}
+  .familia-card{padding:23px}
+  .hero:before{inset:10px}
+  .bloque-hora h3{font-size:42px}
 }
 </style>
 </head>
@@ -129,69 +271,79 @@ th{background:#f4f1e9;color:var(--verde)}
 
 <!-- INVITACIÓN PÚBLICA -->
 <main id="invitacion">
+
   <header class="hero">
     <div class="hero-contenido">
       <div class="sobrelinea">CON LA BENDICIÓN DE DIOS</div>
       <div class="linea-dorada"></div>
+      <p style="letter-spacing:3px;font-size:11px">TENEMOS EL HONOR DE INVITARTE A CELEBRAR</p>
       <h1>Josué <span class="amp">&</span><br>Damaris</h1>
-      <p class="fecha">16 · ENERO · 2027</p>
       <div class="linea-dorada"></div>
-      <p>Nos llena de alegría compartir contigo el día en que uniremos nuestras vidas ante Dios.</p>
+      <p class="fecha">16 · ENERO · 2027</p>
+      <p>Dos vidas, un mismo camino y una promesa de amor ante Dios. Nos encantaría compartir contigo este día tan especial.</p>
       <a href="#bienvenida" class="btn btn-dorado">Descubrir invitación</a>
     </div>
   </header>
 
   <section class="seccion" id="bienvenida">
     <div class="contenedor">
-      <div class="etiqueta">Un día para recordar</div>
+      <div class="etiqueta">Nuestra historia comienza</div>
+      <div class="separador">✦</div>
       <h2>¡Nos casamos!</h2>
       <p class="frase">“Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.”</p>
       <p>Colosenses 3:14</p>
+      <div class="linea-dorada"></div>
       <p>Con la bendición de Dios y rodeados de las personas que amamos, queremos invitarte a celebrar nuestra unión matrimonial.</p>
     </div>
   </section>
 
-  <section class="seccion" style="background:#eee8da">
+  <section class="seccion seccion-suave">
     <div class="contenedor">
-      <div class="etiqueta">Cuenta regresiva</div>
-      <h2>Falta muy poco</h2>
+      <div class="etiqueta">Nuestro gran día</div>
+      <h2>La cuenta regresiva</h2>
+      <p>Un día lleno de amor, alegría y bendiciones nos espera.</p>
       <div class="contador" id="contador">
         <div><strong id="dias">--</strong><small>DÍAS</small></div>
         <div><strong id="horas">--</strong><small>HORAS</small></div>
         <div><strong id="minutos">--</strong><small>MINUTOS</small></div>
         <div><strong id="segundos">--</strong><small>SEGUNDOS</small></div>
       </div>
-      <p>16 de enero de 2027</p>
+      <p class="etiqueta">16 de enero de 2027</p>
     </div>
   </section>
 
   <section class="seccion">
     <div class="contenedor">
       <div class="etiqueta">Acompáñanos</div>
-      <h2>Un día especial</h2>
+      <h2>Programa del día</h2>
+      <p>Será una alegría contar con tu presencia en este momento tan importante para nosotros.</p>
+
       <div class="dos-columnas">
         <div class="bloque-hora">
-          <div class="etiqueta">Recepción</div>
+          <div class="etiqueta">Recepción de invitados</div>
           <h3>4:30 p. m.</h3>
-          <p>Te esperamos para compartir este momento.</p>
+          <p>Les esperamos con 30 minutos de anticipación para darles la bienvenida.</p>
+          <p class="hora-nota">Agradecemos su puntualidad.</p>
         </div>
+
         <div class="bloque-hora">
-          <div class="etiqueta">Ceremonia</div>
+          <div class="etiqueta">Inicio de la ceremonia</div>
           <h3>5:00 p. m.</h3>
-          <p>La celebración de nuestra unión.</p>
+          <p>Compartiremos juntos la bendición de nuestra unión matrimonial.</p>
+          <p class="hora-nota">¡Será un honor tenerte con nosotros!</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="seccion" style="background:#eee8da">
+  <section class="seccion seccion-suave">
     <div class="contenedor">
-      <div class="etiqueta">Cómo llegar</div>
+      <div class="etiqueta">Nos encontramos allí</div>
       <h2>Ubicación</h2>
-      <p>Será un gusto recibirte y compartir contigo este día inolvidable.</p>
+      <p>Queremos que llegues sin inconvenientes. Aquí puedes consultar cómo llegar.</p>
       <a class="btn" href="https://maps.app.goo.gl/CWiwx73a9EeXsg6Y8" target="_blank" rel="noopener">Ver ubicación en Google Maps</a>
-      <div style="margin-top:20px">
-        <iframe class="mapa" src="https://maps.google.com/maps?q=Guatemala&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      <div class="mapa-marco" style="margin-top:25px">
+        <iframe class="mapa" src="https://maps.google.com/maps?q=Guatemala&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Mapa de ubicación"></iframe>
       </div>
     </div>
   </section>
@@ -199,52 +351,69 @@ th{background:#f4f1e9;color:var(--verde)}
   <section class="seccion" id="invitacionFamilia">
     <div class="contenedor">
       <div class="etiqueta">Una invitación especial</div>
-      <h2>Para nuestra familia invitada</h2>
-      <div class="card" style="max-width:620px">
-        <h3 class="serif" style="font-size:32px;color:var(--verde)" id="nombreFamilia">¡Te esperamos!</h3>
+      <h2>Para ti y tu familia</h2>
+      <p>Hemos reservado un lugar especial para compartir este día contigo.</p>
+
+      <div class="familia-card">
+        <div class="separador">✦</div>
+        <h3 id="nombreFamilia">¡Te esperamos!</h3>
         <p id="detalleFamilia">Esta invitación es personal. Consulta aquí los detalles de tu invitación.</p>
-        <div id="datosFamilia" class="oculto">
+
+        <div id="datosFamilia" class="datos-familia oculto">
           <p><strong>Mesa:</strong> <span id="mesaFamilia"></span></p>
           <p><strong>Personas autorizadas:</strong> <span id="cuposFamilia"></span></p>
         </div>
+
         <div id="formConfirmacion" class="oculto">
+          <div class="linea-dorada"></div>
           <label for="cantidadConfirmada">¿Cuántas personas asistirán?</label>
           <select id="cantidadConfirmada"></select>
-          <button class="btn btn-dorado" id="btnConfirmar" onclick="confirmarAsistencia()">Confirmar asistencia</button>
+          <button class="btn btn-dorado" id="btnConfirmar" onclick="confirmarAsistencia()" style="margin-top:15px">Confirmar asistencia</button>
           <p id="estadoConfirmacion"></p>
-          <p style="font-size:11px;color:#777">Podrás realizar cambios según las oportunidades disponibles en tu invitación.</p>
+          <p style="font-size:10px;color:#777">Podrás realizar cambios según las oportunidades disponibles en tu invitación.</p>
         </div>
+
         <div id="invitacionNoEncontrada" class="oculto mensaje error">No encontramos esta invitación. Verifica que el enlace sea correcto.</div>
         <div id="plazoCerrado" class="oculto mensaje">El período para confirmar asistencia ha finalizado. Si necesitas ayuda, comunícate con los novios.</div>
       </div>
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion seccion-suave">
     <div class="contenedor">
-      <div class="etiqueta">Nuestros recuerdos</div>
+      <div class="etiqueta">Nuestra historia en imágenes</div>
       <h2>Momentos especiales</h2>
-      <p>Un pequeño espacio para compartir algunas fotografías de nuestra historia.</p>
+      <p>Algunos recuerdos que queremos compartir contigo.</p>
       <div class="galeria" id="galeriaFotos">
         <p style="grid-column:1/-1">Próximamente compartiremos fotografías especiales.</p>
       </div>
     </div>
   </section>
 
-  <section class="seccion" style="background:#eee8da">
+  <section class="seccion">
     <div class="contenedor">
-      <div class="etiqueta">Con amor</div>
-      <h2>¡Te esperamos!</h2>
+      <div class="etiqueta">Una promesa ante Dios</div>
+      <h2>El amor nos une</h2>
       <p class="frase">“Así que ya no son dos, sino una sola carne. Por tanto, lo que Dios juntó, no lo separe el hombre.”</p>
       <p>Mateo 19:6</p>
-      <button class="btn btn-dorado" onclick="activarMusica()">Activar música</button>
-      <p style="font-size:11px">La reproducción depende de las restricciones de tu navegador.</p>
-      <div id="reproductorMusica" class="oculto"></div>
+
+      <div class="musica-card">
+        <div class="etiqueta">La melodía de nuestro amor</div>
+        <h3 class="serif" style="font-size:35px;font-weight:400;margin:10px">Nuestra canción</h3>
+        <div class="video-boda" id="videoBoda"></div>
+
+        <div class="controles-musica">
+          <button type="button" id="btnPlay" onclick="alternarReproduccion()">▶ Reproducir</button>
+          <button type="button" id="btnMute" onclick="alternarSonido()">Activar sonido</button>
+        </div>
+        <p id="estadoMusica" class="estado-musica">El video comenzará en silencio. Puedes activar el sonido cuando lo desees.</p>
+      </div>
     </div>
   </section>
 
   <footer class="pie">
     <div class="serif">Josué & Damaris</div>
+    <div class="linea-dorada"></div>
     <p>16 de enero de 2027</p>
     <small>Con la bendición de Dios, comienza nuestra historia.</small>
   </footer>
@@ -350,38 +519,33 @@ th{background:#f4f1e9;color:var(--verde)}
 </section>
 
 <script>
-/* =========================================================
-   CONFIGURACIÓN SUPABASE Y CLOUDINARY
-   ========================================================= */
-
+/* CONFIGURACIÓN */
 const SUPABASE_URL = "https://colonauhddhulrjciwag.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vpsLAsLEwFIuJirToMTZZQ_FYAaDm-w";
-
 const CLOUDINARY_CLOUD_NAME = "k3vujz43";
 const CLOUDINARY_UPLOAD_PRESET = "boda_jyd";
-
 const ADMIN_EMAIL = "bodafr9@gmail.com";
 const WHATSAPP_ADMIN = "50241436271";
 
 const FECHA_BODA = new Date("2027-01-16T17:00:00-06:00");
 const FECHA_LIMITE = new Date("2027-01-13T00:00:00-06:00");
 
-const { createClient } = supabase;
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const {createClient} = supabase;
+const sb = createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let invitacionActual = null;
 let familias = [];
 let fotos = [];
 let usuarioAdmin = null;
-
-/* =========================================================
-   UTILIDADES
-   ========================================================= */
+let reproductorYouTube = null;
+let apiYouTubeLista = false;
+let temporizadorSonido = null;
+let musicaIniciada = false;
 
 const $ = id => document.getElementById(id);
 
 function escapar(valor){
-  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+  return String(valor ?? "").replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[c]);
 }
@@ -391,14 +555,12 @@ function fechaCerrada(){
 }
 
 function mensajeWhatsApp(texto){
-  const url = "https://wa.me/" + WHATSAPP_ADMIN + "?text=" + encodeURIComponent(texto);
-  window.open(url, "_blank");
+  window.open("https://wa.me/"+WHATSAPP_ADMIN+"?text="+encodeURIComponent(texto),"_blank");
 }
 
 function mostrarMensaje(id,texto,tipo="ok"){
-  const elemento = $(id);
-  if(!elemento)return;
-  elemento.innerHTML = `<div class="mensaje ${tipo}">${escapar(texto)}</div>`;
+  const elemento=$(id);
+  if(elemento)elemento.innerHTML=`<div class="mensaje ${tipo}">${escapar(texto)}</div>`;
 }
 
 function copiarTexto(texto){
@@ -412,19 +574,16 @@ function copiarTexto(texto){
 }
 
 function enlaceFamilia(id){
-  return location.origin + location.pathname + "?id=" + encodeURIComponent(id);
+  return location.origin+location.pathname+"?id="+encodeURIComponent(id);
 }
 
 function obtenerParametro(nombre){
   return new URLSearchParams(location.search).get(nombre);
 }
 
-/* =========================================================
-   INICIO: DETECTAR PANEL ADMINISTRADOR
-   ========================================================= */
-
+/* INICIO */
 async function iniciar(){
-  const esAdmin = obtenerParametro("admin") === "1";
+  const esAdmin=obtenerParametro("admin")==="1";
 
   if(esAdmin){
     $("invitacion").classList.add("oculto");
@@ -435,81 +594,74 @@ async function iniciar(){
     $("invitacion").classList.remove("oculto");
     await cargarInvitacionPublica();
     await cargarGaleria();
+    iniciarMusica();
   }
 }
 
 document.addEventListener("DOMContentLoaded",iniciar);
 
-/* =========================================================
-   CUENTA REGRESIVA
-   ========================================================= */
-
+/* CONTADOR */
 function actualizarContador(){
-  const diferencia = FECHA_BODA.getTime() - Date.now();
-  if(diferencia <= 0){
-    $("contador").innerHTML = "<p>¡Hoy celebramos nuestro gran día!</p>";
+  const diferencia=FECHA_BODA.getTime()-Date.now();
+  if(diferencia<=0){
+    $("contador").innerHTML="<p>¡Hoy celebramos nuestro gran día!</p>";
     return;
   }
-  $("dias").textContent = Math.floor(diferencia / 86400000);
-  $("horas").textContent = Math.floor((diferencia % 86400000) / 3600000);
-  $("minutos").textContent = Math.floor((diferencia % 3600000) / 60000);
-  $("segundos").textContent = Math.floor((diferencia % 60000) / 1000);
+  $("dias").textContent=Math.floor(diferencia/86400000);
+  $("horas").textContent=Math.floor((diferencia%86400000)/3600000);
+  $("minutos").textContent=Math.floor((diferencia%3600000)/60000);
+  $("segundos").textContent=Math.floor((diferencia%60000)/1000);
 }
 actualizarContador();
 setInterval(actualizarContador,1000);
 
-/* =========================================================
-   INVITACIÓN PÚBLICA
-   ========================================================= */
-
+/* INVITACIÓN PÚBLICA */
 async function cargarInvitacionPublica(){
-  const id = obtenerParametro("id");
+  const id=obtenerParametro("id");
 
   if(!id){
-    $("nombreFamilia").textContent = "¡Nos encantará verte!";
-    $("detalleFamilia").textContent = "Esta invitación es personal. Si recibiste un enlace familiar, ábrelo para consultar tus lugares y confirmar asistencia.";
+    $("nombreFamilia").textContent="¡Nos encantará verte!";
+    $("detalleFamilia").textContent="Esta invitación es personal. Si recibiste un enlace familiar, ábrelo para consultar tus lugares y confirmar asistencia.";
     return;
   }
 
   try{
-    const {data,error} = await sb.rpc("get_wedding_invitation",{p_id:id});
+    const {data,error}=await sb.rpc("get_wedding_invitation",{p_id:id});
     if(error)throw error;
 
-    const invitado = Array.isArray(data) ? data[0] : data;
+    const invitado=Array.isArray(data)?data[0]:data;
 
     if(!invitado || !invitado.id){
       $("invitacionNoEncontrada").classList.remove("oculto");
       return;
     }
 
-    invitacionActual = invitado;
-
-    $("nombreFamilia").textContent = invitado.family_name || "Familia invitada";
-    $("detalleFamilia").textContent = "Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";
+    invitacionActual=invitado;
+    $("nombreFamilia").textContent=invitado.family_name || "Familia invitada";
+    $("detalleFamilia").textContent="Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";
     $("datosFamilia").classList.remove("oculto");
-    $("mesaFamilia").textContent = invitado.table_number || "Por asignar";
-    $("cuposFamilia").textContent = invitado.max_guests;
+    $("mesaFamilia").textContent=invitado.table_number || "Por asignar";
+    $("cuposFamilia").textContent=invitado.max_guests;
 
-    const selector = $("cantidadConfirmada");
-    selector.innerHTML = "";
+    const selector=$("cantidadConfirmada");
+    selector.innerHTML="";
 
     for(let i=0;i<=Number(invitado.max_guests);i++){
-      const opcion = document.createElement("option");
-      opcion.value = i;
-      opcion.textContent = i === 0 ? "No podremos asistir" : i + (i===1 ? " persona" : " personas");
+      const opcion=document.createElement("option");
+      opcion.value=i;
+      opcion.textContent=i===0?"No podremos asistir":i+(i===1?" persona":" personas");
       selector.appendChild(opcion);
     }
 
     if(invitado.confirmed){
-      selector.value = String(invitado.confirmed_people || 0);
-      $("estadoConfirmacion").textContent =
-        "Tu familia ya registró " + invitado.confirmed_people + " persona(s).";
-    }else if(invitado.confirmed === false){
-      selector.value = "0";
-      $("estadoConfirmacion").textContent = "Actualmente esta familia indicó que no podrá asistir.";
+      selector.value=String(invitado.confirmed_people || 0);
+      $("estadoConfirmacion").textContent="Tu familia ya registró "+invitado.confirmed_people+" persona(s).";
+    }else if(invitado.confirmed===false){
+      selector.value="0";
+      $("estadoConfirmacion").textContent="Actualmente esta familia indicó que no podrá asistir.";
     }else{
-      selector.value = String(invitado.max_guests);
-      $("estadoConfirmacion").textContent = "Aún no has confirmado tu asistencia.";
+      selector.value=String(invitado.max_guests);
+      $("estadoConfirmacion").textContent="Aún no has confirmado tu asistencia.";
     }
 
     if(fechaCerrada()){
@@ -521,7 +673,7 @@ async function cargarInvitacionPublica(){
   }catch(error){
     console.error(error);
     $("invitacionNoEncontrada").classList.remove("oculto");
-    $("invitacionNoEncontrada").textContent = "No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
+    $("invitacionNoEncontrada").textContent="No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
   }
 }
 
@@ -533,33 +685,32 @@ async function confirmarAsistencia(){
     return;
   }
 
-  const cantidad = Number($("cantidadConfirmada").value);
-  const boton = $("btnConfirmar");
-  boton.disabled = true;
-  boton.textContent = "Procesando...";
+  const cantidad=Number($("cantidadConfirmada").value);
+  const boton=$("btnConfirmar");
+  boton.disabled=true;
+  boton.textContent="Procesando...";
 
   try{
-    const {data,error} = await sb.rpc("confirm_wedding_invitation",{
+    const {data,error}=await sb.rpc("confirm_wedding_invitation",{
       p_id:invitacionActual.id,
       p_people:cantidad
     });
 
     if(error)throw error;
 
-    const resultado = Array.isArray(data) ? data[0] : data;
-    if(!resultado || resultado.success !== true){
+    const resultado=Array.isArray(data)?data[0]:data;
+    if(!resultado || resultado.success!==true){
       throw new Error(resultado?.message || "No se pudo registrar la confirmación.");
     }
 
-    invitacionActual.confirmed = cantidad > 0;
-    invitacionActual.confirmed_people = cantidad;
+    invitacionActual.confirmed=cantidad>0;
+    invitacionActual.confirmed_people=cantidad;
 
-    $("estadoConfirmacion").textContent =
-      cantidad > 0
-      ? "¡Gracias! Registramos " + cantidad + " persona(s) para tu familia."
-      : "Registramos que tu familia no podrá asistir.";
+    $("estadoConfirmacion").textContent=cantidad>0
+      ?"¡Gracias! Registramos "+cantidad+" persona(s) para tu familia."
+      :"Registramos que tu familia no podrá asistir.";
 
-    const mensaje =
+    const mensaje=
 `¡Nueva confirmación de asistencia para la boda de Josué y Damaris!
 
 FAMILIA: ${invitacionActual.family_name}
@@ -568,41 +719,37 @@ Personas confirmadas: ${cantidad}
 Fecha del evento: 16 de enero de 2027`;
 
     mensajeWhatsApp(mensaje);
-
     alert("Tu respuesta fue registrada correctamente. ¡Muchas gracias!");
 
   }catch(error){
     console.error(error);
     alert(error.message || "Ocurrió un error al confirmar. Comunícate con los novios.");
   }finally{
-    boton.disabled = false;
-    boton.textContent = "Confirmar asistencia";
+    boton.disabled=false;
+    boton.textContent="Confirmar asistencia";
   }
 }
 
-/* =========================================================
-   GALERÍA PÚBLICA
-   ========================================================= */
-
+/* GALERÍA PÚBLICA */
 async function cargarGaleria(){
   try{
-    const {data,error} = await sb
+    const {data,error}=await sb
       .from("wedding_photos")
       .select("id,url,caption")
       .order("created_at",{ascending:false});
 
     if(error)throw error;
 
-    const galeria = $("galeriaFotos");
-    if(!data || data.length === 0){
-      galeria.innerHTML = "<p style='grid-column:1/-1'>Próximamente compartiremos fotografías especiales.</p>";
+    const galeria=$("galeriaFotos");
+    if(!data || data.length===0){
+      galeria.innerHTML="<p style='grid-column:1/-1'>Próximamente compartiremos fotografías especiales.</p>";
       return;
     }
 
-    galeria.innerHTML = data.map(foto=>`
+    galeria.innerHTML=data.map(foto=>`
       <figure>
         <img src="${escapar(foto.url)}" alt="${escapar(foto.caption || "Fotografía de Josué y Damaris")}" loading="lazy">
-        ${foto.caption ? `<figcaption>${escapar(foto.caption)}</figcaption>` : ""}
+        ${foto.caption?`<figcaption>${escapar(foto.caption)}</figcaption>`:""}
       </figure>
     `).join("");
 
@@ -611,32 +758,108 @@ async function cargarGaleria(){
   }
 }
 
-/* =========================================================
-   MÚSICA
-   ========================================================= */
+/* MÚSICA Y VIDEO DE YOUTUBE */
+function iniciarMusica(){
+  if(musicaIniciada)return;
+  musicaIniciada=true;
 
-function activarMusica(){
-  const reproductor = $("reproductorMusica");
-  reproductor.classList.remove("oculto");
-  reproductor.innerHTML = `
-    <iframe
-      width="1"
-      height="1"
-      src="https://www.youtube.com/embed/QXfEg03FX4M?autoplay=1&loop=1&playlist=QXfEg03FX4M"
-      title="Música de nuestra boda"
-      allow="autoplay; encrypted-media"
-      style="border:0">
-    </iframe>`;
+  window.onYouTubeIframeAPIReady=function(){
+    apiYouTubeLista=true;
+    crearReproductor();
+  };
+
+  const script=document.createElement("script");
+  script.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(script);
 }
 
-/* =========================================================
-   ADMINISTRADOR: AUTENTICACIÓN
-   ========================================================= */
+function crearReproductor(){
+  if(reproductorYouTube || !apiYouTubeLista)return;
 
+  reproductorYouTube=new YT.Player("videoBoda",{
+    videoId:"QXfEg03FX4M",
+    playerVars:{
+      autoplay:1,
+      controls:0,
+      mute:1,
+      playsinline:1,
+      rel:0,
+      loop:1,
+      playlist:"QXfEg03FX4M"
+    },
+    events:{
+      onReady:function(event){
+        event.target.mute();
+        event.target.playVideo();
+        actualizarControlesMusica();
+
+        $("estadoMusica").textContent="Reproduciendo video en silencio. En unos segundos intentaremos activar la música.";
+
+        clearTimeout(temporizadorSonido);
+        temporizadorSonido=setTimeout(function(){
+          if(reproductorYouTube){
+            reproductorYouTube.unMute();
+            reproductorYouTube.setVolume(65);
+            actualizarControlesMusica();
+            $("estadoMusica").textContent="Si tu navegador permite el sonido automático, la música ya estará activa. También puedes activarla manualmente.";
+          }
+        },10000);
+      },
+      onStateChange:function(){
+        actualizarControlesMusica();
+      },
+      onError:function(){
+        $("estadoMusica").textContent="No se pudo cargar el video. Comprueba tu conexión a internet.";
+      }
+    }
+  });
+}
+
+function actualizarControlesMusica(){
+  if(!reproductorYouTube || !reproductorYouTube.getPlayerState)return;
+
+  const estado=reproductorYouTube.getPlayerState();
+  const reproduciendo=estado===YT.PlayerState.PLAYING;
+  const silenciado=reproductorYouTube.isMuted();
+
+  $("btnPlay").textContent=reproduciendo?"❚❚ Pausar":"▶ Reproducir";
+  $("btnMute").textContent=silenciado?"Activar sonido":"Silenciar";
+}
+
+function alternarReproduccion(){
+  if(!reproductorYouTube)return;
+
+  const estado=reproductorYouTube.getPlayerState();
+
+  if(estado===YT.PlayerState.PLAYING){
+    reproductorYouTube.pauseVideo();
+  }else{
+    reproductorYouTube.playVideo();
+  }
+
+  actualizarControlesMusica();
+}
+
+function alternarSonido(){
+  if(!reproductorYouTube)return;
+
+  if(reproductorYouTube.isMuted()){
+    reproductorYouTube.unMute();
+    reproductorYouTube.setVolume(65);
+    $("estadoMusica").textContent="Música activada. ¡Disfruta nuestra canción!";
+  }else{
+    reproductorYouTube.mute();
+    $("estadoMusica").textContent="La música está silenciada.";
+  }
+
+  actualizarControlesMusica();
+}
+
+/* AUTENTICACIÓN ADMINISTRADOR */
 async function iniciarAdministrador(){
-  $("estadoConexion").textContent = "Conectado al servicio de Supabase.";
+  $("estadoConexion").textContent="Conectado al servicio de Supabase.";
 
-  const {data:{session}} = await sb.auth.getSession();
+  const {data:{session}}=await sb.auth.getSession();
 
   if(session?.user){
     await verificarAdministrador(session.user);
@@ -646,7 +869,7 @@ async function iniciarAdministrador(){
     if(session?.user){
       await verificarAdministrador(session.user);
     }else{
-      usuarioAdmin = null;
+      usuarioAdmin=null;
       $("contenidoAdmin").classList.add("oculto");
       $("loginAdmin").classList.remove("oculto");
     }
@@ -655,16 +878,16 @@ async function iniciarAdministrador(){
   $("formLogin").addEventListener("submit",async(e)=>{
     e.preventDefault();
 
-    const email = $("adminEmail").value.trim().toLowerCase();
-    const password = $("adminPassword").value;
-    $("mensajeLogin").innerHTML = "";
+    const email=$("adminEmail").value.trim().toLowerCase();
+    const password=$("adminPassword").value;
+    $("mensajeLogin").innerHTML="";
 
-    if(email !== ADMIN_EMAIL){
+    if(email!==ADMIN_EMAIL){
       mostrarMensaje("mensajeLogin","Este correo no está autorizado como administrador.","error");
       return;
     }
 
-    const {data,error} = await sb.auth.signInWithPassword({email,password});
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
 
     if(error){
       mostrarMensaje("mensajeLogin","No se pudo iniciar sesión: "+error.message,"error");
@@ -676,16 +899,16 @@ async function iniciarAdministrador(){
 }
 
 async function verificarAdministrador(user){
-  if(!user || user.email?.toLowerCase() !== ADMIN_EMAIL){
+  if(!user || user.email?.toLowerCase()!==ADMIN_EMAIL){
     await sb.auth.signOut();
     mostrarMensaje("mensajeLogin","Esta cuenta no tiene permiso de administrador.","error");
     return;
   }
 
-  usuarioAdmin = user;
+  usuarioAdmin=user;
   $("loginAdmin").classList.add("oculto");
   $("contenidoAdmin").classList.remove("oculto");
-  $("correoSesion").textContent = user.email;
+  $("correoSesion").textContent=user.email;
 
   await cargarDatosAdmin();
 }
@@ -694,20 +917,17 @@ async function cerrarSesion(){
   await sb.auth.signOut();
 }
 
-/* =========================================================
-   ADMINISTRADOR: CARGAR FAMILIAS Y RESÚMENES
-   ========================================================= */
-
+/* CARGAR FAMILIAS */
 async function cargarDatosAdmin(){
   try{
-    const {data,error} = await sb
+    const {data,error}=await sb
       .from("wedding_guests")
       .select("*")
       .order("family_name",{ascending:true});
 
     if(error)throw error;
 
-    familias = data || [];
+    familias=data || [];
     actualizarEstadisticas();
     renderFamilias();
     renderMesas();
@@ -720,43 +940,42 @@ async function cargarDatosAdmin(){
 }
 
 function estadoFamilia(familia){
-  if(familia.confirmed === true)return "Confirmada";
-  if(familia.confirmed === false)return "No asistirá";
+  if(familia.confirmed===true)return "Confirmada";
+  if(familia.confirmed===false)return "No asistirá";
   return "Pendiente";
 }
 
 function actualizarEstadisticas(){
-  const total = familias.length;
-  const respondidas = familias.filter(f=>f.confirmed !== null).length;
-  const personas = familias.reduce((s,f)=>s+Number(f.confirmed_people || 0),0);
-  const cupos = familias.reduce((s,f)=>s+Number(f.max_guests || 0),0);
-  const disponibles = Math.max(0,cupos-personas);
+  const total=familias.length;
+  const respondidas=familias.filter(f=>f.confirmed!==null).length;
+  const personas=familias.reduce((s,f)=>s+Number(f.confirmed_people || 0),0);
+  const cupos=familias.reduce((s,f)=>s+Number(f.max_guests || 0),0);
 
-  $("totalFamilias").textContent = total;
-  $("totalRespondidas").textContent = respondidas;
-  $("totalPersonas").textContent = personas;
-  $("totalDisponibles").textContent = disponibles;
+  $("totalFamilias").textContent=total;
+  $("totalRespondidas").textContent=respondidas;
+  $("totalPersonas").textContent=personas;
+  $("totalDisponibles").textContent=Math.max(0,cupos-personas);
 }
 
 function renderFamilias(){
-  const busqueda = ($("buscarFamilia")?.value || "").toLowerCase().trim();
-  const filtradas = familias.filter(f=>
+  const busqueda=($("buscarFamilia")?.value || "").toLowerCase().trim();
+  const filtradas=familias.filter(f=>
     String(f.family_name || "").toLowerCase().includes(busqueda) ||
     String(f.table_number || "").toLowerCase().includes(busqueda)
   );
 
-  const tbody = $("tablaFamilias");
+  const tbody=$("tablaFamilias");
 
   if(!filtradas.length){
-    tbody.innerHTML = `<tr><td colspan="7">No se encontraron familias.</td></tr>`;
+    tbody.innerHTML="<tr><td colspan='7'>No se encontraron familias.</td></tr>";
     return;
   }
 
-  tbody.innerHTML = filtradas.map(f=>{
-    const estado = estadoFamilia(f);
-    const clase = f.confirmed === true ? "si" : f.confirmed === false ? "no" : "pendiente";
-    const modificaciones = Number(f.modifications_used || 0);
-    const limite = Number(f.modification_limit ?? 2);
+  tbody.innerHTML=filtradas.map(f=>{
+    const estado=estadoFamilia(f);
+    const clase=f.confirmed===true?"si":f.confirmed===false?"no":"pendiente";
+    const modificaciones=Number(f.modifications_used || 0);
+    const limite=Number(f.modification_limit ?? 2);
 
     return `
       <tr>
@@ -779,19 +998,17 @@ function renderFamilias(){
 }
 
 function renderMesas(){
-  const mesas = {};
+  const mesas={};
 
   familias.forEach(f=>{
-    const mesa = String(f.table_number || "Sin asignar");
-    if(!mesas[mesa]){
-      mesas[mesa]={familias:0,cupos:0,confirmados:0};
-    }
+    const mesa=String(f.table_number || "Sin asignar");
+    if(!mesas[mesa])mesas[mesa]={familias:0,cupos:0,confirmados:0};
     mesas[mesa].familias++;
-    mesas[mesa].cupos += Number(f.max_guests || 0);
-    mesas[mesa].confirmados += Number(f.confirmed_people || 0);
+    mesas[mesa].cupos+=Number(f.max_guests || 0);
+    mesas[mesa].confirmados+=Number(f.confirmed_people || 0);
   });
 
-  $("tablaMesas").innerHTML = Object.keys(mesas)
+  $("tablaMesas").innerHTML=Object.keys(mesas)
     .sort((a,b)=>a.localeCompare(b,"es",{numeric:true}))
     .map(m=>{
       const d=mesas[m];
@@ -805,51 +1022,41 @@ function renderMesas(){
     }).join("");
 }
 
-/* =========================================================
-   ADMINISTRADOR: AGREGAR FAMILIA
-   ========================================================= */
-
+/* AGREGAR FAMILIA */
 $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   e.preventDefault();
-
   if(!usuarioAdmin)return;
 
-  const family_name = $("nuevaFamilia").value.trim();
-  const table_number = $("nuevaMesa").value.trim();
-  const max_guests = Number($("nuevosCupos").value);
+  const family_name=$("nuevaFamilia").value.trim();
+  const table_number=$("nuevaMesa").value.trim();
+  const max_guests=Number($("nuevosCupos").value);
 
-  if(!family_name || !table_number || !Number.isInteger(max_guests) || max_guests < 1){
+  if(!family_name || !table_number || !Number.isInteger(max_guests) || max_guests<1){
     mostrarMensaje("mensajeNuevaFamilia","Revisa los datos ingresados.","error");
     return;
   }
 
   try{
-    const {data,error} = await sb
-      .from("wedding_guests")
-      .insert({
-        family_name,
-        table_number,
-        max_guests,
-        confirmed:null,
-        confirmed_people:0,
-        modifications_used:0,
-        modification_limit:2,
-        additional_grants:0
-      })
-      .select()
-      .single();
+    const {data,error}=await sb.from("wedding_guests").insert({
+      family_name,
+      table_number,
+      max_guests,
+      confirmed:null,
+      confirmed_people:0,
+      modifications_used:0,
+      modification_limit:2,
+      additional_grants:0
+    }).select().single();
 
     if(error)throw error;
 
     $("formNuevaFamilia").reset();
-    $("nuevosCupos").value = 2;
+    $("nuevosCupos").value=2;
 
     mostrarMensaje("mensajeNuevaFamilia","Familia agregada correctamente. Ya puedes copiar su enlace.");
     await cargarDatosAdmin();
 
-    if(data?.id){
-      copiarTexto(enlaceFamilia(data.id));
-    }
+    if(data?.id)copiarTexto(enlaceFamilia(data.id));
 
   }catch(error){
     console.error(error);
@@ -857,27 +1064,21 @@ $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   }
 });
 
-/* =========================================================
-   ADMINISTRADOR: AGREGAR OPORTUNIDADES DE CAMBIO
-   ========================================================= */
-
+/* OPORTUNIDADES */
 async function darOportunidades(id){
-  const familia = familias.find(f=>f.id===id);
+  const familia=familias.find(f=>f.id===id);
   if(!familia)return;
 
   if(!confirm("¿Agregar dos oportunidades adicionales para esta familia?"))return;
 
   try{
-    const limiteActual = Number(familia.modification_limit ?? 2);
-    const adicionalesActuales = Number(familia.additional_grants || 0);
+    const limiteActual=Number(familia.modification_limit ?? 2);
+    const adicionalesActuales=Number(familia.additional_grants || 0);
 
-    const {error} = await sb
-      .from("wedding_guests")
-      .update({
-        modification_limit:limiteActual+2,
-        additional_grants:adicionalesActuales+1
-      })
-      .eq("id",id);
+    const {error}=await sb.from("wedding_guests").update({
+      modification_limit:limiteActual+2,
+      additional_grants:adicionalesActuales+1
+    }).eq("id",id);
 
     if(error)throw error;
 
@@ -889,22 +1090,15 @@ async function darOportunidades(id){
   }
 }
 
-/* =========================================================
-   ADMINISTRADOR: ELIMINAR FAMILIA
-   ========================================================= */
-
+/* ELIMINAR FAMILIA */
 async function eliminarFamilia(id){
-  const familia = familias.find(f=>f.id===id);
+  const familia=familias.find(f=>f.id===id);
   if(!familia)return;
 
   if(!confirm("¿Eliminar la invitación de "+familia.family_name+"? Esta acción no se puede deshacer."))return;
 
   try{
-    const {error} = await sb
-      .from("wedding_guests")
-      .delete()
-      .eq("id",id);
-
+    const {error}=await sb.from("wedding_guests").delete().eq("id",id);
     if(error)throw error;
 
     alert("Invitación eliminada.");
@@ -915,17 +1109,12 @@ async function eliminarFamilia(id){
   }
 }
 
-/* =========================================================
-   ADMINISTRADOR: REPORTES WHATSAPP
-   ========================================================= */
-
+/* REPORTES WHATSAPP */
 function reporteFamilia(id){
   const f=familias.find(x=>x.id===id);
   if(!f)return;
 
-  const estado=estadoFamilia(f);
-
-  const mensaje =
+  const mensaje=
 `REPORTE DE INVITACIÓN
 Boda de Josué y Damaris
 
@@ -933,7 +1122,7 @@ Familia: ${f.family_name}
 Mesa: ${f.table_number}
 Cupos autorizados: ${f.max_guests}
 Personas confirmadas: ${f.confirmed_people || 0}
-Estado: ${estado}
+Estado: ${estadoFamilia(f)}
 Enlace: ${enlaceFamilia(f.id)}`;
 
   mensajeWhatsApp(mensaje);
@@ -944,10 +1133,10 @@ function enviarReporteGeneral(){
   const confirmadas=familias.filter(f=>f.confirmed===true).length;
   const noAsisten=familias.filter(f=>f.confirmed===false).length;
   const pendientes=familias.filter(f=>f.confirmed===null).length;
-  const personas=familias.reduce((s,f)=>s+Number(f.confirmed_people||0),0);
-  const cupos=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+  const personas=familias.reduce((s,f)=>s+Number(f.confirmed_people || 0),0);
+  const cupos=familias.reduce((s,f)=>s+Number(f.max_guests || 0),0);
 
-  let mensaje =
+  let mensaje=
 `REPORTE GENERAL
 Boda de Josué y Damaris
 16 de enero de 2027
@@ -965,23 +1154,20 @@ DETALLE POR FAMILIA:
 `;
 
   familias.forEach(f=>{
-    mensaje += `\n${f.family_name} | Mesa ${f.table_number} | ${f.confirmed_people||0}/${f.max_guests} personas | ${estadoFamilia(f)}`;
+    mensaje+=`\n${f.family_name} | Mesa ${f.table_number} | ${f.confirmed_people || 0}/${f.max_guests} personas | ${estadoFamilia(f)}`;
   });
 
   mensajeWhatsApp(mensaje);
 }
 
-/* =========================================================
-   ADMINISTRADOR: FOTOGRAFÍAS CLOUDINARY
-   ========================================================= */
-
+/* FOTOGRAFÍAS CLOUDINARY */
 async function subirFotos(){
   if(!usuarioAdmin){
     alert("Debes iniciar sesión como administrador.");
     return;
   }
 
-  const archivos = Array.from($("archivosFotos").files || []);
+  const archivos=Array.from($("archivosFotos").files || []);
   if(!archivos.length){
     alert("Selecciona al menos una fotografía.");
     return;
@@ -996,25 +1182,25 @@ async function subirFotos(){
         throw new Error("Formato no permitido: "+archivo.name);
       }
 
-      if(archivo.size > 10*1024*1024){
+      if(archivo.size>10*1024*1024){
         throw new Error("La fotografía supera los 10 MB: "+archivo.name);
       }
 
-      const formulario = new FormData();
+      const formulario=new FormData();
       formulario.append("file",archivo);
       formulario.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
       formulario.append("folder","boda-josue-damaris");
 
-      const respuesta = await fetch(
+      const respuesta=await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
         {method:"POST",body:formulario}
       );
 
-      const resultado = await respuesta.json();
+      const resultado=await respuesta.json();
 
       if(!respuesta.ok)throw new Error(resultado.error?.message || "Error de Cloudinary.");
 
-      const {error} = await sb.from("wedding_photos").insert({
+      const {error}=await sb.from("wedding_photos").insert({
         url:resultado.secure_url,
         public_id:resultado.public_id,
         caption:"",
@@ -1023,11 +1209,11 @@ async function subirFotos(){
 
       if(error)throw error;
 
-      estado.innerHTML += `<div class="mensaje ok">Fotografía subida: ${escapar(archivo.name)}</div>`;
+      estado.innerHTML+=`<div class="mensaje ok">Fotografía subida: ${escapar(archivo.name)}</div>`;
 
     }catch(error){
       console.error(error);
-      estado.innerHTML += `<div class="mensaje error">${escapar(error.message)}</div>`;
+      estado.innerHTML+=`<div class="mensaje error">${escapar(error.message)}</div>`;
     }
   }
 
@@ -1038,8 +1224,7 @@ async function subirFotos(){
 
 async function cargarFotosAdmin(){
   try{
-    const {data,error} = await sb
-      .from("wedding_photos")
+    const {data,error}=await sb.from("wedding_photos")
       .select("*")
       .order("created_at",{ascending:false});
 
@@ -1047,8 +1232,8 @@ async function cargarFotosAdmin(){
 
     fotos=data || [];
 
-    $("listaFotosAdmin").innerHTML = fotos.length
-      ? fotos.map(f=>`
+    $("listaFotosAdmin").innerHTML=fotos.length
+      ?fotos.map(f=>`
         <div class="foto-admin">
           <img src="${escapar(f.url)}" alt="Fotografía">
           <div style="flex:1;min-width:0">
@@ -1058,7 +1243,7 @@ async function cargarFotosAdmin(){
           <button class="btn btn-peligro" onclick="eliminarFoto('${f.id}')">Quitar</button>
         </div>
       `).join("")
-      : "<p>No hay fotografías cargadas.</p>";
+      :"<p>No hay fotografías cargadas.</p>";
 
   }catch(error){
     console.error(error);
@@ -1070,11 +1255,7 @@ async function eliminarFoto(id){
   if(!confirm("¿Quitar esta fotografía de la invitación?"))return;
 
   try{
-    const {error}=await sb
-      .from("wedding_photos")
-      .delete()
-      .eq("id",id);
-
+    const {error}=await sb.from("wedding_photos").delete().eq("id",id);
     if(error)throw error;
 
     alert("La fotografía fue retirada de la galería.");
