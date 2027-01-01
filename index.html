@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#183d32">
+<meta name="theme-color" content="#596343">
 <title>Josué & Damaris | Nuestra boda</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,15 @@
 
 <style>
 :root{
-  --verde:#183d32;
-  --verde2:#285747;
-  --dorado:#c9a45c;
-  --crema:#f8f3e8;
-  --crema2:#eee8da;
-  --texto:#35443d;
+  --verde:#596343;
+  --verde2:#737A50;
+  --verde3:#424b34;
+  --dorado:#C6AD75;
+  --crema:#F8F5EA;
+  --crema2:#EEEADC;
+  --texto:#424638;
   --blanco:#fff;
-  --sombra:0 15px 45px rgba(24,61,50,.10);
+  --sombra:0 15px 45px rgba(66,70,56,.12);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -53,18 +54,19 @@ p{line-height:1.9;font-size:14px}
   display:inline-block;
 }
 .btn:hover{background:var(--verde2);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .btn-dorado{background:var(--dorado);border-color:var(--dorado);color:white}
-.btn-claro{background:#eee8da;color:var(--verde);border-color:#eee8da}
+.btn-claro{background:var(--crema2);color:var(--verde);border-color:var(--crema2)}
 .btn-peligro{background:#a53e3e;border-color:#a53e3e}
-.btn-secundario{background:#687b70;border-color:#687b70}
+.btn-secundario{background:#737A50;border-color:#737A50}
 input,select{
   width:100%;padding:13px;border:1px solid #ddd6c8;
-  border-radius:4px;background:#fff;color:#263b32;outline:none;
+  border-radius:4px;background:#fff;color:#424638;outline:none;
 }
 input:focus,select:focus{border-color:var(--dorado)}
 label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0 6px}
 .card{
-  background:white;border:1px solid rgba(201,164,92,.25);
+  background:white;border:1px solid rgba(198,173,117,.35);
   padding:30px;box-shadow:var(--sombra);margin:18px auto;
 }
 .linea-dorada{width:65px;height:1px;background:var(--dorado);margin:25px auto}
@@ -80,13 +82,13 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
   justify-content:center;text-align:center;color:white;
   padding:65px 20px;position:relative;overflow:hidden;
   background:
-  linear-gradient(135deg,rgba(12,34,27,.83),rgba(24,61,50,.64)),
+  linear-gradient(135deg,rgba(39,47,30,.84),rgba(89,99,67,.65)),
   url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85")
   center/cover;
 }
 .hero:before{
   content:"";position:absolute;inset:18px;
-  border:1px solid rgba(201,164,92,.65);
+  border:1px solid rgba(198,173,117,.75);
   pointer-events:none;
 }
 .hero-contenido{max-width:750px;position:relative;z-index:1}
@@ -100,7 +102,7 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
 .hero p{max-width:540px;margin:20px auto;font-size:13px;color:#f3eee4}
 .hero .btn{margin-top:20px}
 
-/* NAVEGACIÓN DECORATIVA */
+/* SEPARADORES */
 .separador{
   display:flex;align-items:center;justify-content:center;
   gap:15px;color:var(--dorado);margin:25px auto;
@@ -117,7 +119,7 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
 }
 .contador div{
   background:white;padding:20px 15px;min-width:85px;
-  border:1px solid rgba(201,164,92,.3);
+  border:1px solid rgba(198,173,117,.4);
   box-shadow:var(--sombra);
 }
 .contador strong{
@@ -134,7 +136,7 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
 }
 .bloque-hora:after{
   content:"";position:absolute;inset:7px;
-  border:1px solid rgba(201,164,92,.35);pointer-events:none;
+  border:1px solid rgba(198,173,117,.4);pointer-events:none;
 }
 .bloque-hora .etiqueta{position:relative;z-index:1}
 .bloque-hora h3{
@@ -146,7 +148,7 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
   position:relative;z-index:1;margin:8px auto;max-width:290px;
 }
 .bloque-hora .hora-nota{
-  color:#e5c98e;font-size:11px;font-style:italic;
+  color:#e5d3a6;font-size:11px;font-style:italic;
 }
 
 /* UBICACIÓN */
@@ -156,14 +158,28 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
 /* INVITACIÓN FAMILIAR */
 .familia-card{
   max-width:650px;background:white;margin:25px auto;
-  padding:35px;border:1px solid rgba(201,164,92,.5);
+  padding:35px;border:1px solid rgba(198,173,117,.55);
   box-shadow:var(--sombra);
 }
 .familia-card h3{font-size:38px;font-weight:500;margin:12px 0;color:var(--verde)}
-.datos-familia{
-  background:var(--crema);padding:15px;margin:20px 0;
-}
+.datos-familia{background:var(--crema);padding:15px;margin:20px 0}
 .datos-familia p{margin:7px}
+#estadoConfirmacion{font-size:12px;color:var(--verde);font-weight:600}
+.modificaciones-agotadas{
+  margin-top:20px;padding:22px;background:var(--crema);
+  border:1px solid var(--dorado);
+}
+.modificaciones-agotadas h3{
+  font-size:29px;color:var(--verde);margin:5px 0 10px;
+}
+.modificaciones-agotadas p{font-size:12px}
+.btn-whatsapp{
+  background:#287b48;border-color:#287b48;color:white;
+  margin-top:10px;
+}
+.contador-cambios{
+  font-size:11px;color:#85765c;margin-top:12px;
+}
 
 /* GALERÍA */
 .galeria{
@@ -189,7 +205,7 @@ label{display:block;text-align:left;font-size:12px;font-weight:700;margin:13px 0
 }
 .video-boda{
   position:relative;width:100%;aspect-ratio:16/9;
-  overflow:hidden;background:#102820;
+  overflow:hidden;background:#303a29;
 }
 .video-boda iframe{width:100%;height:100%;border:0}
 .controles-musica{
@@ -317,7 +333,6 @@ th{background:#f4f1e9;color:var(--verde)}
       <div class="etiqueta">Acompáñanos</div>
       <h2>Programa del día</h2>
       <p>Será una alegría contar con tu presencia en este momento tan importante para nosotros.</p>
-
       <div class="dos-columnas">
         <div class="bloque-hora">
           <div class="etiqueta">Recepción de invitados</div>
@@ -325,7 +340,6 @@ th{background:#f4f1e9;color:var(--verde)}
           <p>Les esperamos con 30 minutos de anticipación para darles la bienvenida.</p>
           <p class="hora-nota">Agradecemos su puntualidad.</p>
         </div>
-
         <div class="bloque-hora">
           <div class="etiqueta">Inicio de la ceremonia</div>
           <h3>5:00 p. m.</h3>
@@ -370,7 +384,14 @@ th{background:#f4f1e9;color:var(--verde)}
           <select id="cantidadConfirmada"></select>
           <button class="btn btn-dorado" id="btnConfirmar" onclick="confirmarAsistencia()" style="margin-top:15px">Confirmar asistencia</button>
           <p id="estadoConfirmacion"></p>
-          <p style="font-size:10px;color:#777">Podrás realizar cambios según las oportunidades disponibles en tu invitación.</p>
+          <p id="contadorOportunidades" class="contador-cambios"></p>
+          <p style="font-size:10px;color:#777">La primera confirmación no consume oportunidades. Los cambios posteriores utilizan las oportunidades disponibles.</p>
+        </div>
+
+        <div id="modificacionesAgotadas" class="modificaciones-agotadas oculto">
+          <h3>Oportunidades agotadas</h3>
+          <p>Si ya utilizó sus dos oportunidades de modificación y aún tiene personas de su familia que asistirán a nuestra celebración, puede comunicarse con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos su solicitud.</p>
+          <button class="btn btn-whatsapp" onclick="solicitarModificacionAdicional()">HABLAR CON LOS ADMINISTRADORES</button>
         </div>
 
         <div id="invitacionNoEncontrada" class="oculto mensaje error">No encontramos esta invitación. Verifica que el enlace sea correcto.</div>
@@ -401,7 +422,6 @@ th{background:#f4f1e9;color:var(--verde)}
         <div class="etiqueta">La melodía de nuestro amor</div>
         <h3 class="serif" style="font-size:35px;font-weight:400;margin:10px">Nuestra canción</h3>
         <div class="video-boda" id="videoBoda"></div>
-
         <div class="controles-musica">
           <button type="button" id="btnPlay" onclick="alternarReproduccion()">▶ Reproducir</button>
           <button type="button" id="btnMute" onclick="alternarSonido()">Activar sonido</button>
@@ -615,7 +635,54 @@ function actualizarContador(){
 actualizarContador();
 setInterval(actualizarContador,1000);
 
+/* ESTADO DE LAS OPORTUNIDADES */
+function actualizarEstadoModificaciones(){
+  if(!invitacionActual)return;
+
+  const formulario=$("formConfirmacion");
+  const agotadas=$("modificacionesAgotadas");
+  const plazo=$("plazoCerrado");
+  const usado=Number(invitacionActual.modifications_used || 0);
+  const limite=Number(invitacionActual.modification_limit ?? 2);
+
+  formulario.classList.add("oculto");
+  agotadas.classList.add("oculto");
+  plazo.classList.add("oculto");
+
+  if(fechaCerrada()){
+    plazo.classList.remove("oculto");
+    return;
+  }
+
+  const yaRespondio=invitacionActual.confirmed!==null &&
+                    invitacionActual.confirmed!==undefined;
+
+  if(yaRespondio && usado>=limite){
+    agotadas.classList.remove("oculto");
+    return;
+  }
+
+  formulario.classList.remove("oculto");
+
+  $("contadorOportunidades").textContent=yaRespondio
+    ?`Oportunidades utilizadas: ${usado} de ${limite}.`
+    :`Tienes ${limite} oportunidades para modificar tu respuesta después de confirmar por primera vez.`;
+}
+
 /* INVITACIÓN PÚBLICA */
+async function consultarInvitacion(id){
+  const {data,error}=await sb.rpc("get_wedding_invitation",{p_id:id});
+  if(error)throw error;
+
+  const invitado=Array.isArray(data)?data[0]:data;
+
+  if(!invitado || !invitado.id){
+    throw new Error("No encontramos esta invitación.");
+  }
+
+  return invitado;
+}
+
 async function cargarInvitacionPublica(){
   const id=obtenerParametro("id");
 
@@ -626,17 +693,9 @@ async function cargarInvitacionPublica(){
   }
 
   try{
-    const {data,error}=await sb.rpc("get_wedding_invitation",{p_id:id});
-    if(error)throw error;
-
-    const invitado=Array.isArray(data)?data[0]:data;
-
-    if(!invitado || !invitado.id){
-      $("invitacionNoEncontrada").classList.remove("oculto");
-      return;
-    }
-
+    const invitado=await consultarInvitacion(id);
     invitacionActual=invitado;
+
     $("nombreFamilia").textContent=invitado.family_name || "Familia invitada";
     $("detalleFamilia").textContent="Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";
     $("datosFamilia").classList.remove("oculto");
@@ -653,7 +712,7 @@ async function cargarInvitacionPublica(){
       selector.appendChild(opcion);
     }
 
-    if(invitado.confirmed){
+    if(invitado.confirmed===true){
       selector.value=String(invitado.confirmed_people || 0);
       $("estadoConfirmacion").textContent="Tu familia ya registró "+invitado.confirmed_people+" persona(s).";
     }else if(invitado.confirmed===false){
@@ -664,29 +723,63 @@ async function cargarInvitacionPublica(){
       $("estadoConfirmacion").textContent="Aún no has confirmado tu asistencia.";
     }
 
-    if(fechaCerrada()){
-      $("plazoCerrado").classList.remove("oculto");
-    }else{
-      $("formConfirmacion").classList.remove("oculto");
-    }
+    actualizarEstadoModificaciones();
 
   }catch(error){
     console.error(error);
     $("invitacionNoEncontrada").classList.remove("oculto");
-    $("invitacionNoEncontrada").textContent="No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
+    $("invitacionNoEncontrada").textContent=error.message || "No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
   }
 }
 
+/* SOLICITUD DE OPORTUNIDAD ADICIONAL */
+function solicitarModificacionAdicional(){
+  if(!invitacionActual)return;
+
+  const mensaje=
+`Hola, administradores de la boda de Josué y Damaris.
+
+Somos ${invitacionActual.family_name}.
+Nuestra mesa asignada es la número ${invitacionActual.table_number}.
+
+Ya hemos agotado nuestras dos oportunidades de modificación, pero hay personas de nuestra familia que sí asistirán a la celebración.
+
+Por este motivo, solicitamos amablemente que nos habiliten una oportunidad adicional para actualizar nuestra confirmación.
+
+Muchas gracias por su atención.`;
+
+  mensajeWhatsApp(mensaje);
+}
+
+/* CONFIRMAR ASISTENCIA */
 async function confirmarAsistencia(){
   if(!invitacionActual)return;
 
   if(fechaCerrada()){
     alert("El plazo para confirmar asistencia ha finalizado.");
+    actualizarEstadoModificaciones();
+    return;
+  }
+
+  const usado=Number(invitacionActual.modifications_used || 0);
+  const limite=Number(invitacionActual.modification_limit ?? 2);
+  const yaRespondio=invitacionActual.confirmed!==null &&
+                    invitacionActual.confirmed!==undefined;
+
+  if(yaRespondio && usado>=limite){
+    actualizarEstadoModificaciones();
+    alert("Ya utilizaste todas tus oportunidades de modificación. Comunícate con los administradores.");
     return;
   }
 
   const cantidad=Number($("cantidadConfirmada").value);
   const boton=$("btnConfirmar");
+
+  if(!Number.isInteger(cantidad) || cantidad<0 || cantidad>Number(invitacionActual.max_guests)){
+    alert("La cantidad seleccionada no es válida.");
+    return;
+  }
+
   boton.disabled=true;
   boton.textContent="Procesando...";
 
@@ -699,16 +792,33 @@ async function confirmarAsistencia(){
     if(error)throw error;
 
     const resultado=Array.isArray(data)?data[0]:data;
+
     if(!resultado || resultado.success!==true){
       throw new Error(resultado?.message || "No se pudo registrar la confirmación.");
     }
 
-    invitacionActual.confirmed=cantidad>0;
-    invitacionActual.confirmed_people=cantidad;
+    /* Actualizar los datos desde Supabase */
+    try{
+      const actualizado=await consultarInvitacion(invitacionActual.id);
+      invitacionActual=actualizado;
 
-    $("estadoConfirmacion").textContent=cantidad>0
-      ?"¡Gracias! Registramos "+cantidad+" persona(s) para tu familia."
-      :"Registramos que tu familia no podrá asistir.";
+      $("cantidadConfirmada").value=String(actualizado.confirmed_people || 0);
+
+      $("estadoConfirmacion").textContent=cantidad>0
+        ?"¡Gracias! Registramos "+cantidad+" persona(s) para tu familia."
+        :"Registramos que tu familia no podrá asistir.";
+
+      actualizarEstadoModificaciones();
+
+    }catch(errorConsulta){
+      console.error("No se pudo actualizar el contador:",errorConsulta);
+
+      invitacionActual.confirmed=cantidad>0;
+      invitacionActual.confirmed_people=cantidad;
+
+      $("estadoConfirmacion").textContent="Tu respuesta fue registrada correctamente.";
+      actualizarEstadoModificaciones();
+    }
 
     const mensaje=
 `¡Nueva confirmación de asistencia para la boda de Josué y Damaris!
@@ -741,6 +851,7 @@ async function cargarGaleria(){
     if(error)throw error;
 
     const galeria=$("galeriaFotos");
+
     if(!data || data.length===0){
       galeria.innerHTML="<p style='grid-column:1/-1'>Próximamente compartiremos fotografías especiales.</p>";
       return;
@@ -801,7 +912,7 @@ function crearReproductor(){
             reproductorYouTube.unMute();
             reproductorYouTube.setVolume(65);
             actualizarControlesMusica();
-            $("estadoMusica").textContent="Si tu navegador permite el sonido automático, la música ya estará activa. También puedes activarla manualmente.";
+            $("estadoMusica").textContent="Si tu navegador permite el sonido automático, la música estará activa. También puedes activarla manualmente.";
           }
         },10000);
       },
@@ -959,6 +1070,7 @@ function actualizarEstadisticas(){
 
 function renderFamilias(){
   const busqueda=($("buscarFamilia")?.value || "").toLowerCase().trim();
+
   const filtradas=familias.filter(f=>
     String(f.family_name || "").toLowerCase().includes(busqueda) ||
     String(f.table_number || "").toLowerCase().includes(busqueda)
@@ -988,7 +1100,7 @@ function renderFamilias(){
         <td>
           <div class="acciones">
             <button class="btn btn-claro" onclick="copiarTexto('${escapar(enlaceFamilia(f.id))}')">Copiar enlace</button>
-            <button class="btn btn-secundario" onclick="darOportunidades('${f.id}')">+2 cambios</button>
+            <button class="btn btn-secundario" onclick="darOportunidad('${f.id}')">+1 oportunidad</button>
             <button class="btn btn-dorado" onclick="reporteFamilia('${f.id}')">WhatsApp</button>
             <button class="btn btn-peligro" onclick="eliminarFamilia('${f.id}')">Eliminar</button>
           </div>
@@ -1002,7 +1114,9 @@ function renderMesas(){
 
   familias.forEach(f=>{
     const mesa=String(f.table_number || "Sin asignar");
+
     if(!mesas[mesa])mesas[mesa]={familias:0,cupos:0,confirmados:0};
+
     mesas[mesa].familias++;
     mesas[mesa].cupos+=Number(f.max_guests || 0);
     mesas[mesa].confirmados+=Number(f.confirmed_people || 0);
@@ -1031,7 +1145,7 @@ $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   const table_number=$("nuevaMesa").value.trim();
   const max_guests=Number($("nuevosCupos").value);
 
-  if(!family_name || !table_number || !Number.isInteger(max_guests) || max_guests<1){
+  if(!family_name || !table_number || !Number.isInteger(max_guests) || max_guests<1 || max_guests>30){
     mostrarMensaje("mensajeNuevaFamilia","Revisa los datos ingresados.","error");
     return;
   }
@@ -1064,29 +1178,30 @@ $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   }
 });
 
-/* OPORTUNIDADES */
-async function darOportunidades(id){
+/* HABILITAR UNA OPORTUNIDAD ADICIONAL */
+async function darOportunidad(id){
   const familia=familias.find(f=>f.id===id);
   if(!familia)return;
 
-  if(!confirm("¿Agregar dos oportunidades adicionales para esta familia?"))return;
+  if(!confirm("¿Habilitar UNA oportunidad adicional para "+familia.family_name+"?"))return;
 
   try{
     const limiteActual=Number(familia.modification_limit ?? 2);
     const adicionalesActuales=Number(familia.additional_grants || 0);
 
     const {error}=await sb.from("wedding_guests").update({
-      modification_limit:limiteActual+2,
+      modification_limit:limiteActual+1,
       additional_grants:adicionalesActuales+1
     }).eq("id",id);
 
     if(error)throw error;
 
-    alert("Se agregaron dos oportunidades adicionales.");
+    alert("Se habilitó una oportunidad adicional para esta familia.");
     await cargarDatosAdmin();
 
   }catch(error){
-    alert("No se pudieron agregar oportunidades: "+error.message);
+    console.error(error);
+    alert("No se pudo habilitar la oportunidad: "+error.message);
   }
 }
 
@@ -1123,6 +1238,7 @@ Mesa: ${f.table_number}
 Cupos autorizados: ${f.max_guests}
 Personas confirmadas: ${f.confirmed_people || 0}
 Estado: ${estadoFamilia(f)}
+Modificaciones utilizadas: ${Number(f.modifications_used || 0)} de ${Number(f.modification_limit ?? 2)}
 Enlace: ${enlaceFamilia(f.id)}`;
 
   mensajeWhatsApp(mensaje);
@@ -1154,7 +1270,7 @@ DETALLE POR FAMILIA:
 `;
 
   familias.forEach(f=>{
-    mensaje+=`\n${f.family_name} | Mesa ${f.table_number} | ${f.confirmed_people || 0}/${f.max_guests} personas | ${estadoFamilia(f)}`;
+    mensaje+=`\n${f.family_name} | Mesa ${f.table_number} | ${f.confirmed_people || 0}/${f.max_guests} personas | ${estadoFamilia(f)} | Cambios: ${Number(f.modifications_used || 0)}/${Number(f.modification_limit ?? 2)}`;
   });
 
   mensajeWhatsApp(mensaje);
@@ -1168,6 +1284,7 @@ async function subirFotos(){
   }
 
   const archivos=Array.from($("archivosFotos").files || []);
+
   if(!archivos.length){
     alert("Selecciona al menos una fotografía.");
     return;
