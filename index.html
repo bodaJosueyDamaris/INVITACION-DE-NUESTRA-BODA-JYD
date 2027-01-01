@@ -272,7 +272,7 @@ th{background:#f4f1e9;color:var(--verde)}
 
       <div id="modificacionesAgotadas" class="modificaciones-agotadas oculto">
         <h3>Oportunidades agotadas</h3>
-        <p id="textoOportunidadesAgotadas">Si ya utilizó sus dos oportunidades de modificación y aún tiene personas de su familia que asistirán a nuestra celebración, puede comunicarse con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos su solicitud.</p>
+        <p id="textoOportunidadesAgotadas">Si ya utilizó sus oportunidades de modificación y aún necesita actualizar su respuesta, puede comunicarse con nuestros administradores.</p>
         <button class="btn btn-whatsapp" onclick="solicitarModificacionAdicional()">HABLAR CON LOS ADMINISTRADORES</button>
       </div>
 
@@ -320,7 +320,7 @@ th{background:#f4f1e9;color:var(--verde)}
 </footer>
 </main>
 
-<!-- ADMINISTRADOR -->
+<!-- PANEL ADMINISTRATIVO -->
 <section id="adminPanel" class="oculto">
 <div class="contenedor">
   <div class="admin-cabecera">
@@ -386,7 +386,7 @@ th{background:#f4f1e9;color:var(--verde)}
 
     <div class="admin-seccion">
       <h2>Resumen por mesa</h2>
-      <p>La capacidad máxima es de 10 cupos autorizados por mesa. Los espacios disponibles se calculan según las personas que realmente confirmaron.</p>
+      <p>La capacidad máxima es de 10 personas confirmadas por mesa. Los espacios disponibles se calculan según las personas que realmente confirmaron.</p>
       <div class="tabla-wrap">
         <table>
           <thead><tr><th>Mesa</th><th>Familias</th><th>Cupos autorizados</th><th>Personas confirmadas</th><th>Espacios disponibles</th></tr></thead>
@@ -424,15 +424,18 @@ th{background:#f4f1e9;color:var(--verde)}
 /* CONFIGURACIÓN */
 const SUPABASE_URL="https://colonauhddhulrjciwag.supabase.co";
 const SUPABASE_KEY="sb_publishable_vpsLAsLEwFIuJirToMTZZQ_FYAaDm-w";
+
 const CLOUDINARY_CLOUD_NAME="k3vujz43";
 const CLOUDINARY_UPLOAD_PRESET="boda_jyd";
+
 const ADMIN_EMAIL="bodafr9@gmail.com";
 const WHATSAPP_ADMIN="50241436271";
 
 const CAPACIDAD_TOTAL=150;
 const CAPACIDAD_MESA=10;
+
 const FECHA_BODA=new Date("2027-01-16T17:00:00-06:00");
-const FECHA_LIMITE=new Date("2027-01-13T00:00:00-06:00");
+const FECHA_LIMITE=new Date("2027-01-12T00:00:00-06:00");
 
 const {createClient}=supabase;
 const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -454,15 +457,22 @@ function escapar(valor){
   })[c]);
 }
 
-function fechaCerrada(){return new Date()>=FECHA_LIMITE}
+function fechaCerrada(){
+  return new Date()>=FECHA_LIMITE;
+}
 
 function mensajeWhatsApp(texto){
-  window.open("https://wa.me/"+WHATSAPP_ADMIN+"?text="+encodeURIComponent(texto),"_blank");
+  window.open(
+    "https://wa.me/"+WHATSAPP_ADMIN+"?text="+encodeURIComponent(texto),
+    "_blank"
+  );
 }
 
 function mostrarMensaje(id,texto,tipo="ok"){
   const elemento=$(id);
-  if(elemento)elemento.innerHTML=`<div class="mensaje ${tipo}">${escapar(texto)}</div>`;
+  if(elemento){
+    elemento.innerHTML=`<div class="mensaje ${tipo}">${escapar(texto)}</div>`;
+  }
 }
 
 function copiarTexto(texto){
@@ -499,24 +509,28 @@ async function iniciar(){
     iniciarMusica();
   }
 }
+
 document.addEventListener("DOMContentLoaded",iniciar);
 
 /* CONTADOR */
 function actualizarContador(){
   const diferencia=FECHA_BODA.getTime()-Date.now();
+
   if(diferencia<=0){
     $("contador").innerHTML="<p>¡Hoy celebramos nuestro gran día!</p>";
     return;
   }
+
   $("dias").textContent=Math.floor(diferencia/86400000);
   $("horas").textContent=Math.floor((diferencia%86400000)/3600000);
   $("minutos").textContent=Math.floor((diferencia%3600000)/60000);
   $("segundos").textContent=Math.floor((diferencia%60000)/1000);
 }
+
 actualizarContador();
 setInterval(actualizarContador,1000);
 
-/* OPORTUNIDADES DE MODIFICACIÓN */
+/* CONTROL DE OPORTUNIDADES Y FECHA DE CIERRE */
 function actualizarEstadoModificaciones(){
   if(!invitacionActual)return;
 
@@ -526,23 +540,55 @@ function actualizarEstadoModificaciones(){
 
   const usado=Number(invitacionActual.modifications_used||0);
   const limite=Number(invitacionActual.modification_limit??2);
+  const permisosAdicionales=Number(invitacionActual.additional_grants||0);
+  const permisosUsados=Number(invitacionActual.late_grants_used||0);
+
+  const yaRespondio=
+    invitacionActual.confirmed!==null&&
+    invitacionActual.confirmed!==undefined;
+
+  const esFamiliaNuevaDespuesDelCierre=
+    invitacionActual.created_at&&
+    new Date(invitacionActual.created_at).getTime()>=FECHA_LIMITE.getTime()&&
+    !yaRespondio;
+
+  const tieneOportunidadAdicional=
+    permisosAdicionales>permisosUsados;
 
   formulario.classList.add("oculto");
   agotadas.classList.add("oculto");
   plazo.classList.add("oculto");
 
   if(fechaCerrada()){
-    plazo.classList.remove("oculto");
+    if(esFamiliaNuevaDespuesDelCierre||tieneOportunidadAdicional){
+      formulario.classList.remove("oculto");
+
+      $("contadorOportunidades").textContent=
+        esFamiliaNuevaDespuesDelCierre
+        ?"Tu familia puede registrar su primera confirmación."
+        :"Tienes una oportunidad adicional autorizada por los administradores.";
+
+      return;
+    }
+
+    if(yaRespondio){
+      agotadas.classList.remove("oculto");
+
+      $("textoOportunidadesAgotadas").textContent=
+        "El plazo de confirmación ha finalizado. Si necesitas actualizar tu respuesta, comunícate con los administradores para solicitar una oportunidad adicional.";
+    }else{
+      plazo.classList.remove("oculto");
+    }
+
     return;
   }
 
-  const yaRespondio=invitacionActual.confirmed!==null&&
-                    invitacionActual.confirmed!==undefined;
-
   if(yaRespondio&&usado>=limite){
     agotadas.classList.remove("oculto");
+
     $("textoOportunidadesAgotadas").textContent=
-      `Si ya utilizó sus ${limite} oportunidades de modificación y aún tiene personas de su familia que asistirán a nuestra celebración, puede comunicarse con nuestros administradores para solicitar una oportunidad adicional. Con gusto atenderemos su solicitud.`;
+      `Has utilizado tus ${limite} oportunidades de modificación. Puedes comunicarte con los administradores para solicitar una oportunidad adicional.`;
+
     return;
   }
 
@@ -550,16 +596,23 @@ function actualizarEstadoModificaciones(){
 
   $("contadorOportunidades").textContent=yaRespondio
     ?`Oportunidades utilizadas: ${usado} de ${limite}.`
-    :`Tienes ${limite} oportunidades para modificar tu respuesta después de confirmar por primera vez.`;
+    :"Tu primera confirmación no consume oportunidades de modificación.";
 }
 
 /* CONSULTAR INVITACIÓN */
 async function consultarInvitacion(id){
-  const {data,error}=await sb.rpc("get_wedding_invitation",{p_id:id});
+  const {data,error}=await sb.rpc(
+    "get_wedding_invitation",
+    {p_id:id}
+  );
+
   if(error)throw error;
 
   const invitado=Array.isArray(data)?data[0]:data;
-  if(!invitado||!invitado.id)throw new Error("No encontramos esta invitación.");
+
+  if(!invitado||!invitado.id){
+    throw new Error("No encontramos esta invitación.");
+  }
 
   return invitado;
 }
@@ -579,6 +632,7 @@ async function cargarInvitacionPublica(){
 
     $("nombreFamilia").textContent=invitado.family_name||"Familia invitada";
     $("detalleFamilia").textContent="Nos alegra compartir este día tan especial contigo. Esta invitación está reservada para tu familia.";
+
     $("datosFamilia").classList.remove("oculto");
     $("mesaFamilia").textContent=invitado.table_number||"Por asignar";
     $("cuposFamilia").textContent=invitado.max_guests;
@@ -589,30 +643,38 @@ async function cargarInvitacionPublica(){
     for(let i=0;i<=Number(invitado.max_guests);i++){
       const opcion=document.createElement("option");
       opcion.value=i;
-      opcion.textContent=i===0?"No podremos asistir":i+(i===1?" persona":" personas");
+      opcion.textContent=i===0
+        ?"No podremos asistir"
+        :i+(i===1?" persona":" personas");
+
       selector.appendChild(opcion);
     }
 
     if(invitado.confirmed===true){
       selector.value=String(invitado.confirmed_people||0);
-      $("estadoConfirmacion").textContent="Tu familia ya registró "+invitado.confirmed_people+" persona(s).";
+      $("estadoConfirmacion").textContent=
+        "Tu familia ya registró "+invitado.confirmed_people+" persona(s).";
     }else if(invitado.confirmed===false){
       selector.value="0";
-      $("estadoConfirmacion").textContent="Actualmente esta familia indicó que no podrá asistir.";
+      $("estadoConfirmacion").textContent=
+        "Actualmente esta familia indicó que no podrá asistir.";
     }else{
       selector.value=String(invitado.max_guests);
-      $("estadoConfirmacion").textContent="Aún no has confirmado tu asistencia.";
+      $("estadoConfirmacion").textContent=
+        "Aún no has confirmado tu asistencia.";
     }
 
     actualizarEstadoModificaciones();
+
   }catch(error){
     console.error(error);
     $("invitacionNoEncontrada").classList.remove("oculto");
-    $("invitacionNoEncontrada").textContent=error.message||"No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
+    $("invitacionNoEncontrada").textContent=
+      error.message||"No fue posible consultar esta invitación. Intenta nuevamente más tarde.";
   }
 }
 
-/* WHATSAPP PARA SOLICITAR OPORTUNIDAD */
+/* SOLICITAR OPORTUNIDAD ADICIONAL POR WHATSAPP */
 function solicitarModificacionAdicional(){
   if(!invitacionActual)return;
 
@@ -625,9 +687,9 @@ function solicitarModificacionAdicional(){
 Somos ${invitacionActual.family_name}.
 Nuestra mesa asignada es la número ${invitacionActual.table_number}.
 
-Ya hemos utilizado nuestras ${limite} oportunidades de modificación (${usado} de ${limite}), pero hay personas de nuestra familia que sí asistirán a la celebración.
+Necesitamos actualizar nuestra confirmación de asistencia.
 
-Por este motivo, solicitamos amablemente que nos habiliten una oportunidad adicional para actualizar nuestra confirmación.
+Por este motivo, solicitamos amablemente que nos habiliten una oportunidad adicional para modificar nuestra respuesta.
 
 Muchas gracias por su atención.`;
 
@@ -638,18 +700,38 @@ Muchas gracias por su atención.`;
 async function confirmarAsistencia(){
   if(!invitacionActual)return;
 
-  if(fechaCerrada()){
-    alert("El plazo para confirmar asistencia ha finalizado.");
+  const usado=Number(invitacionActual.modifications_used||0);
+  const limite=Number(invitacionActual.modification_limit??2);
+
+  const permisosAdicionales=
+    Number(invitacionActual.additional_grants||0);
+
+  const permisosUsados=
+    Number(invitacionActual.late_grants_used||0);
+
+  const yaRespondio=
+    invitacionActual.confirmed!==null&&
+    invitacionActual.confirmed!==undefined;
+
+  const esFamiliaNuevaDespuesDelCierre=
+    invitacionActual.created_at&&
+    new Date(invitacionActual.created_at).getTime()>=FECHA_LIMITE.getTime()&&
+    !yaRespondio;
+
+  const tieneOportunidadAdicional=
+    permisosAdicionales>permisosUsados;
+
+  if(
+    fechaCerrada()&&
+    !esFamiliaNuevaDespuesDelCierre&&
+    !tieneOportunidadAdicional
+  ){
     actualizarEstadoModificaciones();
+    alert("El plazo para confirmar o modificar tu respuesta ha finalizado. Comunícate con los administradores.");
     return;
   }
 
-  const usado=Number(invitacionActual.modifications_used||0);
-  const limite=Number(invitacionActual.modification_limit??2);
-  const yaRespondio=invitacionActual.confirmed!==null&&
-                    invitacionActual.confirmed!==undefined;
-
-  if(yaRespondio&&usado>=limite){
+  if(!fechaCerrada()&&yaRespondio&&usado>=limite){
     actualizarEstadoModificaciones();
     alert("Ya utilizaste todas tus oportunidades de modificación. Comunícate con los administradores.");
     return;
@@ -658,7 +740,11 @@ async function confirmarAsistencia(){
   const cantidad=Number($("cantidadConfirmada").value);
   const boton=$("btnConfirmar");
 
-  if(!Number.isInteger(cantidad)||cantidad<0||cantidad>Number(invitacionActual.max_guests)){
+  if(
+    !Number.isInteger(cantidad)||
+    cantidad<0||
+    cantidad>Number(invitacionActual.max_guests)
+  ){
     alert("La cantidad seleccionada no es válida.");
     return;
   }
@@ -667,22 +753,30 @@ async function confirmarAsistencia(){
   boton.textContent="Procesando...";
 
   try{
-    const {data,error}=await sb.rpc("confirm_wedding_invitation",{
-      p_id:invitacionActual.id,
-      p_people:cantidad
-    });
+    const {data,error}=await sb.rpc(
+      "confirm_wedding_invitation",
+      {
+        p_id:invitacionActual.id,
+        p_people:cantidad
+      }
+    );
 
     if(error)throw error;
 
     const resultado=Array.isArray(data)?data[0]:data;
+
     if(!resultado||resultado.success!==true){
-      throw new Error(resultado?.message||"No se pudo registrar la confirmación.");
+      throw new Error(
+        resultado?.message||"No se pudo registrar la confirmación."
+      );
     }
 
     const actualizado=await consultarInvitacion(invitacionActual.id);
     invitacionActual=actualizado;
 
-    $("cantidadConfirmada").value=String(actualizado.confirmed_people||0);
+    $("cantidadConfirmada").value=
+      String(actualizado.confirmed_people||0);
+
     $("estadoConfirmacion").textContent=cantidad>0
       ?"¡Gracias! Registramos "+cantidad+" persona(s) para tu familia."
       :"Registramos que tu familia no podrá asistir.";
@@ -698,11 +792,15 @@ Personas confirmadas: ${cantidad}
 Fecha del evento: 16 de enero de 2027`;
 
     mensajeWhatsApp(mensaje);
+
     alert("Tu respuesta fue registrada correctamente. ¡Muchas gracias!");
 
   }catch(error){
     console.error(error);
-    alert(error.message||"Ocurrió un error al confirmar. Comunícate con los novios.");
+    alert(
+      error.message||
+      "Ocurrió un error al confirmar. Comunícate con los novios."
+    );
   }finally{
     boton.disabled=false;
     boton.textContent="Confirmar asistencia";
@@ -721,7 +819,8 @@ async function cargarGaleria(){
     const galeria=$("galeriaFotos");
 
     if(!data||data.length===0){
-      galeria.innerHTML="<p style='grid-column:1/-1'>Próximamente compartiremos fotografías especiales.</p>";
+      galeria.innerHTML=
+        "<p style='grid-column:1/-1'>Próximamente compartiremos fotografías especiales.</p>";
       return;
     }
 
@@ -731,6 +830,7 @@ async function cargarGaleria(){
         ${foto.caption?`<figcaption>${escapar(foto.caption)}</figcaption>`:""}
       </figure>
     `).join("");
+
   }catch(error){
     console.error("Galería:",error);
   }
@@ -739,6 +839,7 @@ async function cargarGaleria(){
 /* MÚSICA Y VIDEO */
 function iniciarMusica(){
   if(musicaIniciada)return;
+
   musicaIniciada=true;
 
   window.onYouTubeIframeAPIReady=function(){
@@ -756,28 +857,43 @@ function crearReproductor(){
 
   reproductorYouTube=new YT.Player("videoBoda",{
     videoId:"QXfEg03FX4M",
-    playerVars:{autoplay:1,controls:0,mute:1,playsinline:1,rel:0,loop:1,playlist:"QXfEg03FX4M"},
+    playerVars:{
+      autoplay:1,
+      controls:0,
+      mute:1,
+      playsinline:1,
+      rel:0,
+      loop:1,
+      playlist:"QXfEg03FX4M"
+    },
     events:{
       onReady:function(event){
         event.target.mute();
         event.target.playVideo();
         actualizarControlesMusica();
 
-        $("estadoMusica").textContent="Reproduciendo video en silencio. Puedes activar el sonido manualmente.";
+        $("estadoMusica").textContent=
+          "Reproduciendo video en silencio. Puedes activar el sonido manualmente.";
 
         clearTimeout(temporizadorSonido);
+
         temporizadorSonido=setTimeout(function(){
           if(reproductorYouTube){
             reproductorYouTube.unMute();
             reproductorYouTube.setVolume(65);
             actualizarControlesMusica();
-            $("estadoMusica").textContent="Si tu navegador permite el sonido automático, la música estará activa. También puedes activarla manualmente.";
+
+            $("estadoMusica").textContent=
+              "Si tu navegador permite el sonido automático, la música estará activa. También puedes activarla manualmente.";
           }
         },10000);
       },
+
       onStateChange:actualizarControlesMusica,
+
       onError:function(){
-        $("estadoMusica").textContent="No se pudo cargar el video. Comprueba tu conexión a internet.";
+        $("estadoMusica").textContent=
+          "No se pudo cargar el video. Comprueba tu conexión a internet.";
       }
     }
   });
@@ -785,40 +901,56 @@ function crearReproductor(){
 
 function actualizarControlesMusica(){
   if(!reproductorYouTube||!reproductorYouTube.getPlayerState)return;
+
   const estado=reproductorYouTube.getPlayerState();
   const reproduciendo=estado===YT.PlayerState.PLAYING;
   const silenciado=reproductorYouTube.isMuted();
+
   $("btnPlay").textContent=reproduciendo?"❚❚ Pausar":"▶ Reproducir";
   $("btnMute").textContent=silenciado?"Activar sonido":"Silenciar";
 }
 
 function alternarReproduccion(){
   if(!reproductorYouTube)return;
+
   const estado=reproductorYouTube.getPlayerState();
-  if(estado===YT.PlayerState.PLAYING)reproductorYouTube.pauseVideo();
-  else reproductorYouTube.playVideo();
+
+  if(estado===YT.PlayerState.PLAYING){
+    reproductorYouTube.pauseVideo();
+  }else{
+    reproductorYouTube.playVideo();
+  }
+
   actualizarControlesMusica();
 }
 
 function alternarSonido(){
   if(!reproductorYouTube)return;
+
   if(reproductorYouTube.isMuted()){
     reproductorYouTube.unMute();
     reproductorYouTube.setVolume(65);
-    $("estadoMusica").textContent="Música activada. ¡Disfruta nuestra canción!";
+    $("estadoMusica").textContent=
+      "Música activada. ¡Disfruta nuestra canción!";
   }else{
     reproductorYouTube.mute();
-    $("estadoMusica").textContent="La música está silenciada.";
+    $("estadoMusica").textContent=
+      "La música está silenciada.";
   }
+
   actualizarControlesMusica();
 }
 
-/* AUTENTICACIÓN */
+/* AUTENTICACIÓN ADMINISTRATIVA */
 async function iniciarAdministrador(){
-  $("estadoConexion").textContent="Conectado al servicio de Supabase.";
+  $("estadoConexion").textContent=
+    "Conectado al servicio de Supabase.";
 
   const {data:{session}}=await sb.auth.getSession();
-  if(session?.user)await verificarAdministrador(session.user);
+
+  if(session?.user){
+    await verificarAdministrador(session.user);
+  }
 
   sb.auth.onAuthStateChange(async(event,session)=>{
     if(session?.user){
@@ -835,17 +967,29 @@ async function iniciarAdministrador(){
 
     const email=$("adminEmail").value.trim().toLowerCase();
     const password=$("adminPassword").value;
+
     $("mensajeLogin").innerHTML="";
 
     if(email!==ADMIN_EMAIL){
-      mostrarMensaje("mensajeLogin","Este correo no está autorizado como administrador.","error");
+      mostrarMensaje(
+        "mensajeLogin",
+        "Este correo no está autorizado como administrador.",
+        "error"
+      );
       return;
     }
 
-    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    const {data,error}=await sb.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if(error){
-      mostrarMensaje("mensajeLogin","No se pudo iniciar sesión: "+error.message,"error");
+      mostrarMensaje(
+        "mensajeLogin",
+        "No se pudo iniciar sesión: "+error.message,
+        "error"
+      );
       return;
     }
 
@@ -856,18 +1000,28 @@ async function iniciarAdministrador(){
 async function verificarAdministrador(user){
   if(!user||user.email?.toLowerCase()!==ADMIN_EMAIL){
     await sb.auth.signOut();
-    mostrarMensaje("mensajeLogin","Esta cuenta no tiene permiso de administrador.","error");
+
+    mostrarMensaje(
+      "mensajeLogin",
+      "Esta cuenta no tiene permiso de administrador.",
+      "error"
+    );
+
     return;
   }
 
   usuarioAdmin=user;
+
   $("loginAdmin").classList.add("oculto");
   $("contenidoAdmin").classList.remove("oculto");
   $("correoSesion").textContent=user.email;
+
   await cargarDatosAdmin();
 }
 
-async function cerrarSesion(){await sb.auth.signOut()}
+async function cerrarSesion(){
+  await sb.auth.signOut();
+}
 
 /* CARGAR FAMILIAS */
 async function cargarDatosAdmin(){
@@ -879,10 +1033,13 @@ async function cargarDatosAdmin(){
     if(error)throw error;
 
     familias=data||[];
+
     actualizarEstadisticas();
     renderFamilias();
     renderMesas();
+
     await cargarFotosAdmin();
+
   }catch(error){
     console.error(error);
     alert("No se pudieron cargar las familias: "+error.message);
@@ -895,26 +1052,35 @@ function estadoFamilia(familia){
   return "Pendiente";
 }
 
-/* ESTADÍSTICAS: 150 CUPOS TOTALES */
+/* ESTADÍSTICAS: DISPONIBILIDAD REAL */
 function actualizarEstadisticas(){
   const total=familias.length;
-  const respondidas=familias.filter(f=>f.confirmed!==null&&f.confirmed!==undefined).length;
+
+  const respondidas=familias.filter(
+    f=>f.confirmed!==null&&f.confirmed!==undefined
+  ).length;
 
   const personas=familias.reduce((s,f)=>{
-    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+    return s+(
+      f.confirmed===true
+      ?Number(f.confirmed_people||0)
+      :0
+    );
   },0);
-
-  const cuposAsignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
 
   $("totalFamilias").textContent=total;
   $("totalRespondidas").textContent=respondidas;
   $("totalPersonas").textContent=personas;
-  $("totalDisponibles").textContent=Math.max(0,CAPACIDAD_TOTAL-cuposAsignados);
+
+  $("totalDisponibles").textContent=
+    Math.max(0,CAPACIDAD_TOTAL-personas);
 }
 
 /* TABLA DE FAMILIAS */
 function renderFamilias(){
-  const busqueda=($("buscarFamilia")?.value||"").toLowerCase().trim();
+  const busqueda=($("buscarFamilia")?.value||"")
+    .toLowerCase()
+    .trim();
 
   const filtradas=familias.filter(f=>
     String(f.family_name||"").toLowerCase().includes(busqueda)||
@@ -924,13 +1090,20 @@ function renderFamilias(){
   const tbody=$("tablaFamilias");
 
   if(!filtradas.length){
-    tbody.innerHTML="<tr><td colspan='7'>No se encontraron familias.</td></tr>";
+    tbody.innerHTML=
+      "<tr><td colspan='7'>No se encontraron familias.</td></tr>";
     return;
   }
 
   tbody.innerHTML=filtradas.map(f=>{
     const estado=estadoFamilia(f);
-    const clase=f.confirmed===true?"si":f.confirmed===false?"no":"pendiente";
+
+    const clase=f.confirmed===true
+      ?"si"
+      :f.confirmed===false
+      ?"no"
+      :"pendiente";
+
     const modificaciones=Number(f.modifications_used||0);
     const limite=Number(f.modification_limit??2);
 
@@ -954,14 +1127,20 @@ function renderFamilias(){
   }).join("");
 }
 
-/* RESUMEN DE MESAS */
+/* RESUMEN POR MESA */
 function obtenerResumenMesas(){
   const mesas={};
 
   familias.forEach(f=>{
     const mesa=String(f.table_number||"Sin asignar");
 
-    if(!mesas[mesa])mesas[mesa]={familias:0,cupos:0,confirmados:0};
+    if(!mesas[mesa]){
+      mesas[mesa]={
+        familias:0,
+        cupos:0,
+        confirmados:0
+      };
+    }
 
     mesas[mesa].familias++;
     mesas[mesa].cupos+=Number(f.max_guests||0);
@@ -986,89 +1165,181 @@ function renderMesas(){
       return `<tr>
         <td><strong>${escapar(m)}</strong></td>
         <td>${d.familias}</td>
-        <td>${d.cupos} de ${CAPACIDAD_MESA}</td>
+        <td>${d.cupos}</td>
         <td>${d.confirmados}</td>
         <td><strong>${disponibles}</strong> de ${CAPACIDAD_MESA}</td>
       </tr>`;
     }).join("");
 }
 
-/* VALIDACIÓN Y REGISTRO DE FAMILIAS */
+/* REGISTRO DE NUEVAS FAMILIAS */
 $("formNuevaFamilia").addEventListener("submit",async(e)=>{
   e.preventDefault();
+
   if(!usuarioAdmin)return;
 
   const family_name=$("nuevaFamilia").value.trim();
   const table_number=$("nuevaMesa").value.trim();
   const max_guests=Number($("nuevosCupos").value);
 
-  if(!family_name||!table_number||!Number.isInteger(max_guests)||max_guests<1||max_guests>CAPACIDAD_MESA){
-    mostrarMensaje("mensajeNuevaFamilia","Cada familia debe tener entre 1 y 10 cupos. Revisa los datos.","error");
+  if(
+    !family_name||
+    !table_number||
+    !Number.isInteger(max_guests)||
+    max_guests<1||
+    max_guests>CAPACIDAD_MESA
+  ){
+    mostrarMensaje(
+      "mensajeNuevaFamilia",
+      "Cada familia debe tener entre 1 y 10 cupos. Revisa los datos.",
+      "error"
+    );
     return;
   }
 
-  const cuposAsignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+  const personasConfirmadas=familias.reduce((s,f)=>{
+    return s+(
+      f.confirmed===true
+      ?Number(f.confirmed_people||0)
+      :0
+    );
+  },0);
 
-  const cuposMesa=familias
+  const personasConfirmadasMesa=familias
     .filter(f=>String(f.table_number)===String(table_number))
-    .reduce((s,f)=>s+Number(f.max_guests||0),0);
+    .reduce((s,f)=>{
+      return s+(
+        f.confirmed===true
+        ?Number(f.confirmed_people||0)
+        :0
+      );
+    },0);
 
-  if(cuposAsignados+max_guests>CAPACIDAD_TOTAL){
-    mostrarMensaje("mensajeNuevaFamilia",`No es posible agregar esta familia. Solo quedan ${Math.max(0,CAPACIDAD_TOTAL-cuposAsignados)} cupos disponibles de los 150.`,"error");
-    return;
-  }
+  if(fechaCerrada()){
+    const disponiblesGlobales=
+      CAPACIDAD_TOTAL-personasConfirmadas;
 
-  if(cuposMesa+max_guests>CAPACIDAD_MESA){
-    mostrarMensaje("mensajeNuevaFamilia",`La mesa ${table_number} ya tiene ${cuposMesa} cupos asignados. No puede superar los 10 lugares.`,"error");
-    return;
+    const disponiblesMesa=
+      CAPACIDAD_MESA-personasConfirmadasMesa;
+
+    if(max_guests>disponiblesGlobales){
+      mostrarMensaje(
+        "mensajeNuevaFamilia",
+        `No es posible agregar esta familia. Solo hay ${Math.max(0,disponiblesGlobales)} espacios reales disponibles de los 150.`,
+        "error"
+      );
+      return;
+    }
+
+    if(max_guests>disponiblesMesa){
+      mostrarMensaje(
+        "mensajeNuevaFamilia",
+        `La mesa ${table_number} solamente tiene ${Math.max(0,disponiblesMesa)} espacios disponibles según las confirmaciones reales.`,
+        "error"
+      );
+      return;
+    }
+
+  }else{
+    const cuposAsignados=familias.reduce(
+      (s,f)=>s+Number(f.max_guests||0),
+      0
+    );
+
+    const cuposMesa=familias
+      .filter(f=>String(f.table_number)===String(table_number))
+      .reduce((s,f)=>s+Number(f.max_guests||0),0);
+
+    if(cuposAsignados+max_guests>CAPACIDAD_TOTAL){
+      mostrarMensaje(
+        "mensajeNuevaFamilia",
+        `No es posible agregar esta familia. Solo quedan ${Math.max(0,CAPACIDAD_TOTAL-cuposAsignados)} cupos asignables.`,
+        "error"
+      );
+      return;
+    }
+
+    if(cuposMesa+max_guests>CAPACIDAD_MESA){
+      mostrarMensaje(
+        "mensajeNuevaFamilia",
+        `La mesa ${table_number} ya tiene ${cuposMesa} cupos asignados. No puede superar los 10 lugares.`,
+        "error"
+      );
+      return;
+    }
   }
 
   try{
-    const {data,error}=await sb.from("wedding_guests").insert({
-      family_name,
-      table_number,
-      max_guests,
-      confirmed:null,
-      confirmed_people:0,
-      modifications_used:0,
-      modification_limit:2,
-      additional_grants:0
-    }).select().single();
+    const {data,error}=await sb.from("wedding_guests")
+      .insert({
+        family_name,
+        table_number,
+        max_guests,
+        confirmed:null,
+        confirmed_people:0,
+        modifications_used:0,
+        modification_limit:2,
+        additional_grants:0
+      })
+      .select()
+      .single();
 
     if(error)throw error;
 
     $("formNuevaFamilia").reset();
     $("nuevosCupos").value=2;
-    mostrarMensaje("mensajeNuevaFamilia","Familia agregada correctamente. Ya puedes copiar su enlace.");
+
+    mostrarMensaje(
+      "mensajeNuevaFamilia",
+      "Familia agregada correctamente. Ya puedes copiar su enlace."
+    );
+
     await cargarDatosAdmin();
 
-    if(data?.id)copiarTexto(enlaceFamilia(data.id));
+    if(data?.id){
+      copiarTexto(enlaceFamilia(data.id));
+    }
+
   }catch(error){
     console.error(error);
-    mostrarMensaje("mensajeNuevaFamilia","No se pudo agregar: "+error.message,"error");
+
+    mostrarMensaje(
+      "mensajeNuevaFamilia",
+      "No se pudo agregar: "+error.message,
+      "error"
+    );
   }
 });
 
-/* DAR UNA OPORTUNIDAD ADICIONAL */
+/* AUTORIZAR UNA OPORTUNIDAD ADICIONAL */
 async function darOportunidad(id){
   const familia=familias.find(f=>f.id===id);
+
   if(!familia)return;
 
-  if(!confirm("¿Habilitar UNA oportunidad adicional para "+familia.family_name+"?"))return;
+  if(!confirm(
+    "¿Habilitar UNA oportunidad adicional para "+familia.family_name+"?"
+  )){
+    return;
+  }
 
   try{
     const limiteActual=Number(familia.modification_limit??2);
     const adicionalesActuales=Number(familia.additional_grants||0);
 
-    const {error}=await sb.from("wedding_guests").update({
-      modification_limit:limiteActual+1,
-      additional_grants:adicionalesActuales+1
-    }).eq("id",id);
+    const {error}=await sb.from("wedding_guests")
+      .update({
+        modification_limit:limiteActual+1,
+        additional_grants:adicionalesActuales+1
+      })
+      .eq("id",id);
 
     if(error)throw error;
 
     alert("Se habilitó una oportunidad adicional para esta familia.");
+
     await cargarDatosAdmin();
+
   }catch(error){
     console.error(error);
     alert("No se pudo habilitar la oportunidad: "+error.message);
@@ -1078,16 +1349,26 @@ async function darOportunidad(id){
 /* ELIMINAR FAMILIA */
 async function eliminarFamilia(id){
   const familia=familias.find(f=>f.id===id);
+
   if(!familia)return;
 
-  if(!confirm("¿Eliminar la invitación de "+familia.family_name+"? Esta acción no se puede deshacer."))return;
+  if(!confirm(
+    "¿Eliminar la invitación de "+familia.family_name+"? Esta acción no se puede deshacer."
+  )){
+    return;
+  }
 
   try{
-    const {error}=await sb.from("wedding_guests").delete().eq("id",id);
+    const {error}=await sb.from("wedding_guests")
+      .delete()
+      .eq("id",id);
+
     if(error)throw error;
 
     alert("Invitación eliminada.");
+
     await cargarDatosAdmin();
+
   }catch(error){
     alert("No se pudo eliminar: "+error.message);
   }
@@ -1096,9 +1377,12 @@ async function eliminarFamilia(id){
 /* REPORTE INDIVIDUAL */
 function reporteFamilia(id){
   const f=familias.find(x=>x.id===id);
+
   if(!f)return;
 
-  const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+  const confirmados=f.confirmed===true
+    ?Number(f.confirmed_people||0)
+    :0;
 
   const mensaje=
 `REPORTE DE INVITACIÓN
@@ -1118,15 +1402,34 @@ Enlace: ${enlaceFamilia(f.id)}`;
 /* REPORTE GENERAL POR WHATSAPP */
 function enviarReporteGeneral(){
   const total=familias.length;
-  const confirmadas=familias.filter(f=>f.confirmed===true).length;
-  const noAsisten=familias.filter(f=>f.confirmed===false).length;
-  const pendientes=familias.filter(f=>f.confirmed==null).length;
+
+  const confirmadas=familias.filter(
+    f=>f.confirmed===true
+  ).length;
+
+  const noAsisten=familias.filter(
+    f=>f.confirmed===false
+  ).length;
+
+  const pendientes=familias.filter(
+    f=>f.confirmed==null
+  ).length;
 
   const personas=familias.reduce((s,f)=>{
-    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+    return s+(
+      f.confirmed===true
+      ?Number(f.confirmed_people||0)
+      :0
+    );
   },0);
 
-  const cupos=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+  const cupos=familias.reduce(
+    (s,f)=>s+Number(f.max_guests||0),
+    0
+  );
+
+  const disponiblesGlobales=
+    Math.max(0,CAPACIDAD_TOTAL-personas);
 
   const mesas=obtenerResumenMesas();
 
@@ -1144,7 +1447,7 @@ Familias pendientes: ${pendientes}
 PERSONAS:
 Personas confirmadas: ${personas}
 Cupos autorizados: ${cupos}
-Cupos disponibles del total de 150: ${Math.max(0,CAPACIDAD_TOTAL-cupos)}
+Cupos disponibles reales del total de 150: ${disponiblesGlobales}
 
 RESUMEN POR MESA
 `;
@@ -1153,12 +1456,14 @@ RESUMEN POR MESA
     .sort((a,b)=>a.localeCompare(b,"es",{numeric:true}))
     .forEach(m=>{
       const d=mesas[m];
-      const disponibles=Math.max(0,CAPACIDAD_MESA-d.confirmados);
+
+      const disponibles=
+        Math.max(0,CAPACIDAD_MESA-d.confirmados);
 
       mensaje+=`
 MESA ${m}
 Familias asignadas: ${d.familias}
-Cupos autorizados: ${d.cupos} de ${CAPACIDAD_MESA}
+Cupos autorizados: ${d.cupos}
 Personas confirmadas: ${d.confirmados}
 Espacios disponibles: ${disponibles} de ${CAPACIDAD_MESA}
 `;
@@ -1169,7 +1474,9 @@ DETALLE POR FAMILIA:
 `;
 
   familias.forEach(f=>{
-    const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+    const confirmados=f.confirmed===true
+      ?Number(f.confirmed_people||0)
+      :0;
 
     mensaje+=`
 ${f.family_name}
@@ -1187,7 +1494,10 @@ Cambios: ${Number(f.modifications_used||0)}/${Number(f.modification_limit??2)}
 /* REPORTE DE FAMILIAS POR MESA */
 function construirReporteMesas(){
   const mesas=obtenerResumenMesas();
-  const ordenadas=Object.keys(mesas).sort((a,b)=>a.localeCompare(b,"es",{numeric:true}));
+
+  const ordenadas=Object.keys(mesas).sort(
+    (a,b)=>a.localeCompare(b,"es",{numeric:true})
+  );
 
   let contenido="";
 
@@ -1196,18 +1506,24 @@ function construirReporteMesas(){
 
     const miembros=familias
       .filter(f=>String(f.table_number||"Sin asignar")===mesa)
-      .sort((a,b)=>String(a.family_name).localeCompare(String(b.family_name),"es"));
+      .sort((a,b)=>
+        String(a.family_name).localeCompare(
+          String(b.family_name),
+          "es"
+        )
+      );
 
-    const disponibles=Math.max(0,CAPACIDAD_MESA-datos.confirmados);
+    const disponibles=
+      Math.max(0,CAPACIDAD_MESA-datos.confirmados);
 
     contenido+=`
       <section class="mesa">
         <h2>Mesa ${escapar(mesa)}</h2>
         <p class="resumen">
           ${datos.familias} familias ·
-          ${datos.cupos} cupos autorizados de 10 ·
+          ${datos.cupos} cupos autorizados ·
           ${datos.confirmados} personas confirmadas ·
-          ${disponibles} espacios disponibles según confirmaciones
+          ${disponibles} espacios disponibles
         </p>
         <table>
           <thead>
@@ -1220,7 +1536,9 @@ function construirReporteMesas(){
           </thead>
           <tbody>
           ${miembros.map(f=>{
-            const confirmados=f.confirmed===true?Number(f.confirmed_people||0):0;
+            const confirmados=f.confirmed===true
+              ?Number(f.confirmed_people||0)
+              :0;
 
             return `
               <tr>
@@ -1236,10 +1554,17 @@ function construirReporteMesas(){
       </section>`;
   });
 
-  const asignados=familias.reduce((s,f)=>s+Number(f.max_guests||0),0);
+  const asignados=familias.reduce(
+    (s,f)=>s+Number(f.max_guests||0),
+    0
+  );
 
   const confirmados=familias.reduce((s,f)=>{
-    return s+(f.confirmed===true?Number(f.confirmed_people||0):0);
+    return s+(
+      f.confirmed===true
+      ?Number(f.confirmed_people||0)
+      :0
+    );
   },0);
 
   return `
@@ -1275,9 +1600,9 @@ function construirReporteMesas(){
     <div class="totales">
       <strong>Resumen general</strong><br>
       Familias invitadas: ${familias.length}<br>
-      Cupos autorizados: ${asignados} de ${CAPACIDAD_TOTAL}<br>
-      Cupos disponibles del total: ${Math.max(0,CAPACIDAD_TOTAL-asignados)}<br>
-      Personas confirmadas: ${confirmados}
+      Cupos autorizados: ${asignados}<br>
+      Personas confirmadas: ${confirmados}<br>
+      Cupos disponibles reales del total: ${Math.max(0,CAPACIDAD_TOTAL-confirmados)}
     </div>
 
     ${contenido||"<p>No hay familias registradas.</p>"}
@@ -1339,39 +1664,50 @@ async function subirFotos(){
       }
 
       const formulario=new FormData();
+
       formulario.append("file",archivo);
       formulario.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
       formulario.append("folder","boda-josue-damaris");
 
       const respuesta=await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-        {method:"POST",body:formulario}
+        {
+          method:"POST",
+          body:formulario
+        }
       );
 
       const resultado=await respuesta.json();
 
       if(!respuesta.ok){
-        throw new Error(resultado.error?.message||"Error de Cloudinary.");
+        throw new Error(
+          resultado.error?.message||"Error de Cloudinary."
+        );
       }
 
-      const {error}=await sb.from("wedding_photos").insert({
-        url:resultado.secure_url,
-        public_id:resultado.public_id,
-        caption:"",
-        file_name:archivo.name
-      });
+      const {error}=await sb.from("wedding_photos")
+        .insert({
+          url:resultado.secure_url,
+          public_id:resultado.public_id,
+          caption:"",
+          file_name:archivo.name
+        });
 
       if(error)throw error;
 
-      estado.innerHTML+=`<div class="mensaje ok">Fotografía subida: ${escapar(archivo.name)}</div>`;
+      estado.innerHTML+=
+        `<div class="mensaje ok">Fotografía subida: ${escapar(archivo.name)}</div>`;
 
     }catch(error){
       console.error(error);
-      estado.innerHTML+=`<div class="mensaje error">${escapar(error.message)}</div>`;
+
+      estado.innerHTML+=
+        `<div class="mensaje error">${escapar(error.message)}</div>`;
     }
   }
 
   $("archivosFotos").value="";
+
   await cargarGaleria();
   await cargarFotosAdmin();
 }
@@ -1401,7 +1737,8 @@ async function cargarFotosAdmin(){
 
   }catch(error){
     console.error(error);
-    $("listaFotosAdmin").innerHTML="<p>No se pudieron cargar las fotografías.</p>";
+    $("listaFotosAdmin").innerHTML=
+      "<p>No se pudieron cargar las fotografías.</p>";
   }
 }
 
@@ -1409,11 +1746,14 @@ async function eliminarFoto(id){
   if(!confirm("¿Quitar esta fotografía de la invitación?"))return;
 
   try{
-    const {error}=await sb.from("wedding_photos").delete().eq("id",id);
+    const {error}=await sb.from("wedding_photos")
+      .delete()
+      .eq("id",id);
 
     if(error)throw error;
 
     alert("La fotografía fue retirada de la galería.");
+
     await cargarFotosAdmin();
     await cargarGaleria();
 
